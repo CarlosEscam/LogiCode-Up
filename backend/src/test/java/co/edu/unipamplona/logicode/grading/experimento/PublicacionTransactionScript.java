@@ -33,12 +33,19 @@ final class PublicacionTransactionScript {
             return new FilaNota("PENDING_REVIEW", "LOW_CONFIDENCE", null);
         }
         BigDecimal nota = puntos.multiply(new BigDecimal("5")).divide(total, 1, RoundingMode.HALF_UP);
+        if (nota.compareTo(new BigDecimal("3.0")) < 0) {
+            return new FilaNota("PENDING_REVIEW", "LOW_CONFIDENCE", null);
+        }
         return new FilaNota("PUBLISHED", null, nota);
     }
 
     /** Para la pantalla Control: ¿se habría publicado sola con este umbral? */
     static boolean simular(boolean legible, int confianza, BigDecimal puntos, BigDecimal total, int umbral) {
         if (!legible || confianza < 80) {
+            return false;
+        }
+        BigDecimal nota = puntos.multiply(new BigDecimal("5")).divide(total, 1, RoundingMode.HALF_UP);
+        if (nota.compareTo(new BigDecimal("3.0")) < 0) {
             return false;
         }
         return confianza >= umbral;

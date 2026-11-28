@@ -72,4 +72,11 @@ class PublicacionEquivalenteTest {
         assertThat(PublicacionTransactionScript.simular(true, 95, new BigDecimal("9"), BigDecimal.TEN, 90)).isTrue();
         assertThat(PublicacionDomainModel.simular(decision(95, "6", "3"), new PublicationThreshold(90))).isTrue();
     }
+
+    @Test
+    void reglaNuevaUnaNotaReprobatoriaLaConfirmaElDocente() {
+        mismoResultado(95, "3", "2", false, 80, "PENDING_REVIEW", "LOW_CONFIDENCE", null);
+        assertThat(PublicacionTransactionScript.simular(true, 95, new BigDecimal("5"), BigDecimal.TEN, 80)).isFalse();
+        assertThat(PublicacionDomainModel.simular(decision(95, "3", "2"), PublicationThreshold.DEFAULT)).isFalse();
+    }
 }
