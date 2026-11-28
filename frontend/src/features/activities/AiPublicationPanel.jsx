@@ -29,7 +29,7 @@ export default function AiPublicationPanel({ courseId }) {
       <p>
         Fuera de la calibración, la IA publica sola las notas legibles con confianza de <strong>{p.threshold} %</strong> o
         más; las demás llegan a Por revisar.
-        {p.updatedAt && ` Último cambio: ${formatDateTime(p.updatedAt)}.`}
+        {p.updatedAt && ` Último cambio: ${formatDateTime(p.updatedAt)}`}
       </p>
       {p.canChange && (
         <form onSubmit={save.submit} noValidate>
