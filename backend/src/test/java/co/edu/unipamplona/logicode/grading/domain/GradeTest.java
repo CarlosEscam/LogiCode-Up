@@ -46,4 +46,39 @@ class GradeTest {
         assertThatThrownBy(() -> grade.publish(new BigDecimal("6"), null, GradeSource.TEACHER, null, NOW))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void aGradeInEvaluationGoesToReviewWithItsReason() {
+        Grade grade = Grade.forAi(UUID.randomUUID(), UUID.randomUUID(), NOW);
+        grade.sendToReview(ReviewReason.LOW_CONFIDENCE, NOW.plusSeconds(90));
+
+        assertThat(grade.getStatus()).isEqualTo(GradeStatus.PENDING_REVIEW);
+        assertThat(grade.getReviewReason()).isEqualTo(ReviewReason.LOW_CONFIDENCE);
+        assertThat(grade.getScore()).isNull();
+    }
+
+    @Test
+    void aPublishedGradeCannotGoBackToTheAiQueue() {
+        Grade grade = new Grade(UUID.randomUUID(), UUID.randomUUID(), NOW);
+        grade.publish(new BigDecimal("4.0"), "Bien", GradeSource.TEACHER, UUID.randomUUID(), NOW);
+
+        assertThatThrownBy(() -> grade.startAiEvaluation(NOW)).isInstanceOf(IllegalStateException.class)
+                .hasMessage("Solo se evalúa con IA una nota en Por revisar");
+        assertThat(grade.getStatus()).isEqualTo(GradeStatus.PUBLISHED);
+        assertThat(grade.getScore()).isEqualByComparingTo("4.0");
+    }
+
+    @Test
+    void theTopOfTheScalePublishesAndOneTenthMoreLeavesTheGradeAsItWas() {
+        Grade grade = Grade.forAi(UUID.randomUUID(), UUID.randomUUID(), NOW);
+
+        assertThatThrownBy(() -> grade.publish(new BigDecimal("5.1"), null, GradeSource.AI, null, NOW))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(grade.getStatus()).isEqualTo(GradeStatus.PROCESSING);
+        assertThat(grade.getScore()).isNull();
+
+        grade.publish(new BigDecimal("5.0"), null, GradeSource.AI, null, NOW);
+        assertThat(grade.getStatus()).isEqualTo(GradeStatus.PUBLISHED);
+        assertThat(grade.getScore()).isEqualByComparingTo("5.0");
+    }
 }
