@@ -32,12 +32,6 @@ public class ConfigureAiPublication {
         this.clock = clock;
     }
 
-    /** Para el procesamiento de la cola: sin registro, el 80 % aprobado. */
-    @Transactional(readOnly = true)
-    public PublicationThreshold thresholdFor(UUID courseId) {
-        return settings.findByCourse(courseId).map(CourseAiSettings::threshold).orElse(PublicationThreshold.DEFAULT);
-    }
-
     @Transactional(readOnly = true)
     public View status(Actor actor, UUID courseId) {
         access.requireViewCourseWork(actor, courseId);

@@ -49,14 +49,6 @@ public class CalibrateAi {
         this.clock = clock;
     }
 
-    /**
-     * Un curso sin registro no está en calibración: la IA publica sola con la regla del 80 % (Carlos, 10 de noviembre).
-     * El docente la enciende con "Calibrar la IA" si quiere comparar antes de confiar.
-     */
-    public boolean isCalibrating(UUID courseId) {
-        return calibrations.findByCourse(courseId).map(AiCalibration::isOpen).orElse(false);
-    }
-
     @Transactional(readOnly = true)
     public View status(Actor actor, UUID courseId) {
         access.requireViewCourseWork(actor, courseId);
