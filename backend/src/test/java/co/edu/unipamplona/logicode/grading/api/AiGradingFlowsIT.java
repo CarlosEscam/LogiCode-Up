@@ -34,8 +34,10 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import co.edu.unipamplona.logicode.grading.application.AiCalibrationRepository;
+import co.edu.unipamplona.logicode.grading.application.GradeChangeRepository;
 import co.edu.unipamplona.logicode.grading.application.GradingProvider;
 import co.edu.unipamplona.logicode.grading.application.RunAiGrading;
+import co.edu.unipamplona.logicode.grading.domain.GradeChange;
 import co.edu.unipamplona.logicode.identity.application.EmailMessage;
 import co.edu.unipamplona.logicode.identity.application.EmailSender;
 import com.jayway.jsonpath.JsonPath;
@@ -52,6 +54,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -104,6 +107,8 @@ class AiGradingFlowsIT {
     static final byte[] PNG = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 'I', 'H', 'D', 'R'};
     static final MovableClock CLOCK = new MovableClock(Instant.now().truncatedTo(ChronoUnit.SECONDS));
     static final ScriptedProvider PROVIDER = new ScriptedProvider();
+    /** Falla la próxima escritura del historial de la nota, a mitad de la transacción que publica. */
+    static volatile boolean failNextChange;
 
     @DynamicPropertySource
     static void storage(DynamicPropertyRegistry registry) throws IOException {
@@ -130,6 +135,27 @@ class AiGradingFlowsIT {
         @Primary
         GradingProvider scriptedProvider() {
             return PROVIDER;
+        }
+
+        @Bean
+        @Primary
+        GradeChangeRepository failingGradeChanges(
+                @Qualifier("gradeChangeRepositoryAdapter") GradeChangeRepository delegate) {
+            return new GradeChangeRepository() {
+                @Override
+                public GradeChange save(GradeChange change) {
+                    if (failNextChange) {
+                        failNextChange = false;
+                        throw new IllegalStateException("Fallo de prueba entre escrituras");
+                    }
+                    return delegate.save(change);
+                }
+
+                @Override
+                public List<GradeChange> findByGrade(UUID gradeId) {
+                    return delegate.findByGrade(gradeId);
+                }
+            };
         }
     }
 
@@ -639,6 +665,35 @@ class AiGradingFlowsIT {
 
         mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":80}"))
                 .andExpect(jsonPath("$.threshold").value(80));
+    }
+
+    /**
+     * Guía 14: cerrar el trabajo, guardar la evaluación, publicar la nota y escribir su historial van en una sola
+     * transacción. Un fallo entre esas escrituras no deja nada a medias, y el reintento publica una sola vez.
+     */
+    @Test
+    @Order(11)
+    void aFailureWhilePublishingLeavesNothingHalfDoneAndTheRetryPublishesOnce() throws Exception {
+        String submission = submit(ana, photo());
+        PROVIDER.answer(true, 95, "6", "3");
+        failNextChange = true;
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> worker.processNext())
+                .hasMessageContaining("Fallo de prueba");
+        mvc.perform(get(grade(submission)).cookie(teacher))
+                .andExpect(jsonPath("$.grade.status").value("PROCESSING"))
+                .andExpect(jsonPath("$.grade.score").doesNotExist())
+                .andExpect(jsonPath("$.history.length()").value(0))
+                .andExpect(jsonPath("$.aiEvaluations.length()").value(0));
+
+        CLOCK.advance(Duration.ofMinutes(20));
+        PROVIDER.answer(true, 95, "6", "3");
+        assertThat(worker.processNext()).as("retoma el trabajo abandonado").isTrue();
+        assertThat(worker.processNext()).as("no queda nada por repetir").isFalse();
+        mvc.perform(get(grade(submission)).cookie(teacher))
+                .andExpect(jsonPath("$.grade.status").value("PUBLISHED"))
+                .andExpect(jsonPath("$.grade.score").value(4.5))
+                .andExpect(jsonPath("$.history.length()").value(1))
+                .andExpect(jsonPath("$.aiEvaluations.length()").value(1));
     }
 
     /** PDF de una página con el texto dado, como lo exporta un procesador de texto. */
