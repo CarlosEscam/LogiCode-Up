@@ -10,8 +10,12 @@ import co.edu.unipamplona.logicode.activities.application.ActivityCatalog;
 import co.edu.unipamplona.logicode.grading.domain.AiCalibration;
 import co.edu.unipamplona.logicode.grading.domain.AiOutcome;
 import co.edu.unipamplona.logicode.grading.domain.CalibrationStats;
+import co.edu.unipamplona.logicode.grading.domain.CourseAiSettings;
 import co.edu.unipamplona.logicode.grading.domain.Grade;
 import co.edu.unipamplona.logicode.grading.domain.GradeSource;
+import co.edu.unipamplona.logicode.grading.domain.PublicationThreshold;
+import co.edu.unipamplona.logicode.grading.domain.PublishableAlone;
+import co.edu.unipamplona.logicode.grading.domain.Specification;
 import co.edu.unipamplona.logicode.identity.application.Actor;
 import co.edu.unipamplona.logicode.shared.application.ApplicationException;
 import org.springframework.stereotype.Service;
@@ -35,17 +39,19 @@ public class CalibrateAi {
     private final ActivityCatalog catalog;
     private final GradingAccess access;
     private final AiGradingSettings settings;
+    private final CourseAiSettingsRepository courseSettings;
     private final Clock clock;
 
     public CalibrateAi(AiCalibrationRepository calibrations, GradeRepository grades,
             AiEvaluationRepository evaluations, ActivityCatalog catalog, GradingAccess access,
-            AiGradingSettings settings, Clock clock) {
+            AiGradingSettings settings, CourseAiSettingsRepository courseSettings, Clock clock) {
         this.calibrations = calibrations;
         this.grades = grades;
         this.evaluations = evaluations;
         this.catalog = catalog;
         this.access = access;
         this.settings = settings;
+        this.courseSettings = courseSettings;
         this.clock = clock;
     }
 
@@ -100,17 +106,22 @@ public class CalibrateAi {
     private CalibrationStats stats(UUID courseId) {
         List<UUID> submissionIds = catalog.activitiesOf(courseId).stream()
                 .flatMap(a -> catalog.submissionIdsOf(a.id()).stream()).toList();
+        Specification<PublishableAlone.Proposal> publishable = PublishableAlone.under(courseSettings
+                .findByCourse(courseId).map(CourseAiSettings::threshold).orElse(PublicationThreshold.DEFAULT));
         List<CalibrationStats.Pair> pairs = grades.findBySubmissions(submissionIds).stream()
                 .filter(g -> g.isPublished() && g.getSource() == GradeSource.TEACHER)
-                .map(this::pairFor).filter(Objects::nonNull).toList();
+                .map(g -> pairFor(g, publishable)).filter(Objects::nonNull).toList();
         return CalibrationStats.of(pairs);
     }
 
-    /** La última propuesta válida de la IA, si la habría publicado sola, frente a la nota del docente. */
-    private CalibrationStats.Pair pairFor(Grade grade) {
+    /**
+     * La última propuesta válida de la IA, si la habría publicado sola con el umbral del curso, frente a la nota del
+     * docente.
+     */
+    private CalibrationStats.Pair pairFor(Grade grade, Specification<PublishableAlone.Proposal> publishable) {
         return evaluations.findByGrade(grade.getId()).stream()
                 .filter(e -> e.getOutcome() != AiOutcome.FAILED).findFirst()
-                .filter(e -> e.getOutcome() == AiOutcome.PUBLISHED && e.getProposedScore() != null)
+                .filter(e -> publishable.isSatisfiedBy(PublishableAlone.Proposal.of(e)))
                 .map(e -> new CalibrationStats.Pair(e.getProposedScore(), grade.getScore())).orElse(null);
     }
 

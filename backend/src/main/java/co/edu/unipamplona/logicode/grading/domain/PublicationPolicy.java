@@ -26,12 +26,13 @@ public interface PublicationPolicy {
      * pidió más, CR-01). Una decisión que no cumpliría ni el 80 % conserva su motivo.
      */
     static PublicationPolicy automatic(PublicationThreshold threshold) {
+        Specification<PublishableAlone.Proposal> rule = PublishableAlone.under(threshold);
         return decision -> {
-            if (!decision.publishes()) {
-                return Verdict.review(decision.reviewReason());
+            if (rule.isSatisfiedBy(PublishableAlone.Proposal.of(decision))) {
+                return Verdict.publishScore();
             }
-            return threshold.isReachedBy(decision.confidence()) ? Verdict.publishScore()
-                    : Verdict.review(ReviewReason.LOW_CONFIDENCE);
+            return decision.publishes() ? Verdict.review(ReviewReason.LOW_CONFIDENCE)
+                    : Verdict.review(decision.reviewReason());
         };
     }
 
