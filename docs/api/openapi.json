@@ -2171,7 +2171,7 @@
         },
         "type" : "object"
       },
-      "SystemInfoResponse" : {
+      "SystemInfoView" : {
         "properties" : {
           "application" : {
             "type" : "string"
@@ -9714,7 +9714,7 @@
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/SystemInfoResponse"
+                  "$ref" : "#/components/schemas/SystemInfoView"
                 }
               }
             },

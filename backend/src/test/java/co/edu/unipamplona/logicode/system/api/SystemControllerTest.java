@@ -11,7 +11,6 @@ import java.time.ZonedDateTime;
 
 import co.edu.unipamplona.logicode.shared.infrastructure.web.RequestIdFilter;
 import co.edu.unipamplona.logicode.system.application.GetSystemInfo;
-import co.edu.unipamplona.logicode.system.domain.SystemInfo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -32,7 +31,8 @@ class SystemControllerTest {
     @Test
     void returnsSystemInfoUnderVersionedPrefix() throws Exception {
         ZonedDateTime now = ZonedDateTime.of(2026, 10, 18, 20, 0, 0, 0, ZoneId.of("America/Bogota"));
-        when(getSystemInfo.execute()).thenReturn(new SystemInfo("LogiCode", "0.1.0", "test", now, "1"));
+        when(getSystemInfo.execute()).thenReturn(new GetSystemInfo.SystemInfoView("LogiCode", "0.1.0", "test",
+                now.toOffsetDateTime(), "America/Bogota", "1"));
 
         mockMvc.perform(get("/api/v1/system/info"))
                 .andExpect(status().isOk())
@@ -53,8 +53,8 @@ class SystemControllerTest {
 
     @Test
     void keepsValidIncomingRequestId() throws Exception {
-        when(getSystemInfo.execute()).thenReturn(new SystemInfo("LogiCode", "0.1.0", "test",
-                ZonedDateTime.now(ZoneId.of("America/Bogota")), null));
+        when(getSystemInfo.execute()).thenReturn(new GetSystemInfo.SystemInfoView("LogiCode", "0.1.0", "test",
+                ZonedDateTime.now(ZoneId.of("America/Bogota")).toOffsetDateTime(), "America/Bogota", null));
 
         mockMvc.perform(get("/api/v1/system/info").header(RequestIdFilter.HEADER, "abc12345-trace"))
                 .andExpect(header().string(RequestIdFilter.HEADER, "abc12345-trace"));

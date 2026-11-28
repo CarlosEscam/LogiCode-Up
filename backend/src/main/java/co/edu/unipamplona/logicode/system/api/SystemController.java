@@ -21,7 +21,7 @@ public class SystemController {
 
     @GetMapping("/info")
     @Operation(summary = "Consultar versión, entorno, hora del negocio y versión del esquema de base de datos")
-    public SystemInfoResponse info() {
-        return SystemInfoResponse.from(getSystemInfo.execute());
+    public GetSystemInfo.SystemInfoView info() {
+        return getSystemInfo.execute();
     }
 }

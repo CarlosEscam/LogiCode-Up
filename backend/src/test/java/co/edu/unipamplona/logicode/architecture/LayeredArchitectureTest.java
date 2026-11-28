@@ -54,12 +54,12 @@ class LayeredArchitectureTest {
             .because("los controladores no ejecutan consultas directas");
 
     /**
-     * Saltos de api a domain que se aceptan por ahora (guía 5 de Software III): los controladores de identity y system
-     * arman sus respuestas desde la entidad. Están priorizados para moverlos a vistas de application; no se agregan más.
+     * Saltos de api a domain que se aceptan por ahora (guía 5 de Software III): los controladores de identity arman sus
+     * respuestas desde la entidad (system ya usa GetSystemInfo.SystemInfoView, guía 7). Están priorizados para moverlos a vistas de application; no se agregan más.
      */
     private static final java.util.Set<String> API_TO_DOMAIN_EXCEPTIONS = java.util.Set.of(
             ROOT_PACKAGE + "identity.domain.UserAccount", ROOT_PACKAGE + "identity.domain.StudentEnablement",
-            ROOT_PACKAGE + "identity.domain.AuditEvent", ROOT_PACKAGE + "system.domain.SystemInfo");
+            ROOT_PACKAGE + "identity.domain.AuditEvent");
 
     @ArchTest
     static final ArchRule apiUsesOnlyEnumsFromDomain = classes()
