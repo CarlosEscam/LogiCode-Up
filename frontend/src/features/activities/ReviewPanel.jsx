@@ -2,6 +2,7 @@ import { useQuery } from '../../shared/api/usePagedQuery.js'
 import { Link } from '../../shared/router/Link.jsx'
 import { FormStatus } from '../../shared/ui/forms.jsx'
 import { GRADE_STATUS_LABELS, REVIEW_REASON_LABELS, formatDateTime } from './labels.js'
+import AiPublicationPanel from './AiPublicationPanel.jsx'
 import CalibrationPanel from './CalibrationPanel.jsx'
 import { GradeAllWithAi } from '../gradebook/ControlPanel.jsx'
 import { useRefreshWhile } from './useRefreshWhile.js'
@@ -80,6 +81,7 @@ export default function ReviewPanel({ courseId, canGrade }) {
       </section>
       {/* Opcional desde T-109: va debajo de la bandeja, que es el trabajo del día. */}
       <CalibrationPanel courseId={courseId} />
+      <AiPublicationPanel courseId={courseId} />
     </>
   )
 }
