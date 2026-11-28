@@ -79,6 +79,11 @@ class LayeredArchitectureTest {
             })
             .because("la api traduce HTTP y llama casos de uso; quien arma y valida objetos del dominio es application");
 
+    /** Guía 7 de Software III: ningún ciclo entre módulos (activities no conoce a grading gracias a GradingGateway). */
+    @ArchTest
+    static final ArchRule modulesAreFreeOfCycles = com.tngtech.archunit.library.dependencies.SlicesRuleDefinition
+            .slices().matching("co.edu.unipamplona.logicode.(*)..").should().beFreeOfCycles();
+
     private static final String ROOT = "co.edu.unipamplona.logicode.";
 
     @ArchTest
