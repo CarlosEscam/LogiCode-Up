@@ -18,7 +18,6 @@ import co.edu.unipamplona.logicode.activities.application.ManageActivities;
 import co.edu.unipamplona.logicode.activities.application.ManageDeadlineExceptions;
 import co.edu.unipamplona.logicode.activities.application.SubmissionView;
 import co.edu.unipamplona.logicode.activities.application.SubmitWork;
-import co.edu.unipamplona.logicode.activities.domain.Activity;
 import co.edu.unipamplona.logicode.activities.domain.ActivityKind;
 import co.edu.unipamplona.logicode.activities.domain.FileGroup;
 import co.edu.unipamplona.logicode.identity.application.Actor;
@@ -56,16 +55,16 @@ public class ActivityController {
     public record ActivityRequest(@NotBlank @Size(max = 150) String title, @NotNull ActivityKind kind,
             @NotBlank @Size(max = 20000) String statement, boolean acceptsText, boolean acceptsFiles,
             boolean acceptsPhotos, Set<FileGroup> fileGroups, @Digits(integer = 3, fraction = 2) BigDecimal weightPercent,
-            @NotNull Instant opensAt, @NotNull Instant closesAt, @Min(1) @Max(Activity.MAX_ATTEMPTS) int maxAttempts) {
+            @NotNull Instant opensAt, @NotNull Instant closesAt, @Min(1) @Max(ManageActivities.MAX_ATTEMPTS) int maxAttempts) {
 
-        Activity.Definition definition() {
-            return new Activity.Definition(title, kind, statement, acceptsText, acceptsFiles, acceptsPhotos,
-                    fileGroups == null ? Set.of() : fileGroups, weightPercent, opensAt, closesAt, maxAttempts);
+        ManageActivities.ActivityInput input() {
+            return new ManageActivities.ActivityInput(title, kind, statement, acceptsText, acceptsFiles, acceptsPhotos,
+                    fileGroups, weightPercent, opensAt, closesAt, maxAttempts);
         }
     }
 
     /** Sin {@code extraAttempts} no se dan intentos adicionales. */
-    public record ExceptionRequest(Instant extendedUntil, @Min(0) @Max(Activity.MAX_ATTEMPTS) Integer extraAttempts,
+    public record ExceptionRequest(Instant extendedUntil, @Min(0) @Max(ManageActivities.MAX_ATTEMPTS) Integer extraAttempts,
             @Size(max = 500) String reason) {
 
         int attempts() {
@@ -105,7 +104,7 @@ public class ActivityController {
     @Operation(summary = "Crear una actividad como borrador")
     public ActivityView create(@CurrentActor Actor actor, @PathVariable UUID courseId,
             @Valid @RequestBody ActivityRequest request) {
-        return manageActivities.create(actor, courseId, request.definition());
+        return manageActivities.create(actor, courseId, request.input());
     }
 
     @GetMapping("/activities/{activityId}")
@@ -118,7 +117,7 @@ public class ActivityController {
     @Operation(summary = "Editar una actividad; si cambia el enunciado se crea una versión nueva de la rúbrica")
     public ActivityView update(@CurrentActor Actor actor, @PathVariable UUID activityId,
             @Valid @RequestBody ActivityRequest request) {
-        return manageActivities.update(actor, activityId, request.definition());
+        return manageActivities.update(actor, activityId, request.input());
     }
 
     @PostMapping("/activities/{activityId}/publish")

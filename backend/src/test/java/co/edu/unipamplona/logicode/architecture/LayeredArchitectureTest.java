@@ -19,6 +19,8 @@ import com.tngtech.archunit.lang.SimpleConditionEvent;
 @AnalyzeClasses(packages = "co.edu.unipamplona.logicode", importOptions = ImportOption.DoNotIncludeTests.class)
 class LayeredArchitectureTest {
 
+    private static final String ROOT_PACKAGE = "co.edu.unipamplona.logicode.";
+
     @ArchTest
     static final ArchRule domainIsFrameworkFree = noClasses()
             .that().resideInAPackage("..domain..")
@@ -50,6 +52,32 @@ class LayeredArchitectureTest {
             .should().dependOnClassesThat().resideInAnyPackage(
                     "org.springframework.jdbc..", "org.springframework.data..", "jakarta.persistence..")
             .because("los controladores no ejecutan consultas directas");
+
+    /**
+     * Saltos de api a domain que se aceptan por ahora (guía 5 de Software III): los controladores de identity y system
+     * arman sus respuestas desde la entidad. Están priorizados para moverlos a vistas de application; no se agregan más.
+     */
+    private static final java.util.Set<String> API_TO_DOMAIN_EXCEPTIONS = java.util.Set.of(
+            ROOT_PACKAGE + "identity.domain.UserAccount", ROOT_PACKAGE + "identity.domain.StudentEnablement",
+            ROOT_PACKAGE + "identity.domain.AuditEvent", ROOT_PACKAGE + "system.domain.SystemInfo");
+
+    @ArchTest
+    static final ArchRule apiUsesOnlyEnumsFromDomain = classes()
+            .that().resideInAPackage("..api..")
+            .should(new ArchCondition<JavaClass>("usar del dominio solo enumeraciones") {
+                @Override
+                public void check(JavaClass origin, ConditionEvents events) {
+                    for (Dependency dependency : origin.getDirectDependenciesFromSelf()) {
+                        JavaClass target = dependency.getTargetClass();
+                        String outer = target.getName().replaceAll("\\$.*", "");
+                        if (target.getPackageName().matches(".*\\.domain(\\..*)?") && !target.isEnum()
+                                && !API_TO_DOMAIN_EXCEPTIONS.contains(outer)) {
+                            events.add(SimpleConditionEvent.violated(dependency, dependency.getDescription()));
+                        }
+                    }
+                }
+            })
+            .because("la api traduce HTTP y llama casos de uso; quien arma y valida objetos del dominio es application");
 
     private static final String ROOT = "co.edu.unipamplona.logicode.";
 

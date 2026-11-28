@@ -2,6 +2,7 @@ package co.edu.unipamplona.logicode.activities.application;
 
 import java.math.BigDecimal;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -9,6 +10,7 @@ import java.util.UUID;
 
 import co.edu.unipamplona.logicode.activities.domain.Activity;
 import co.edu.unipamplona.logicode.activities.domain.ActivityKind;
+import co.edu.unipamplona.logicode.activities.domain.FileGroup;
 import co.edu.unipamplona.logicode.courses.application.CourseAccess;
 import co.edu.unipamplona.logicode.identity.application.Actor;
 import co.edu.unipamplona.logicode.shared.application.ApplicationException;
@@ -21,6 +23,19 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class ManageActivities {
+
+    public static final int MAX_ATTEMPTS = Activity.MAX_ATTEMPTS;
+
+    /** Datos de la actividad tal como llegan del formulario; el dominio recibe una {@code Activity.Definition} ya validada. */
+    public record ActivityInput(String title, ActivityKind kind, String statement, boolean acceptsText,
+            boolean acceptsFiles, boolean acceptsPhotos, Set<FileGroup> fileGroups, BigDecimal weightPercent,
+            Instant opensAt, Instant closesAt, int maxAttempts) {
+
+        Activity.Definition toDefinition() {
+            return new Activity.Definition(title, kind, statement, acceptsText, acceptsFiles, acceptsPhotos,
+                    fileGroups == null ? Set.of() : fileGroups, weightPercent, opensAt, closesAt, maxAttempts);
+        }
+    }
 
     private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 
@@ -42,18 +57,18 @@ public class ManageActivities {
     }
 
     @Transactional
-    public ActivityView create(Actor actor, UUID courseId, Activity.Definition definition) {
+    public ActivityView create(Actor actor, UUID courseId, ActivityInput input) {
         courseAccess.requireManageContent(actor, courseId);
-        Activity.Definition valid = validate(definition);
+        Activity.Definition valid = validate(input.toDefinition());
         requireWeightFits(courseId, null, valid.weightPercent());
         Activity activity = activities.save(new Activity(courseId, valid, actor.userId(), clock.instant()));
         return views.view(actor, activity);
     }
 
     @Transactional
-    public ActivityView update(Actor actor, UUID activityId, Activity.Definition definition) {
+    public ActivityView update(Actor actor, UUID activityId, ActivityInput input) {
         Activity activity = access.requireManageable(actor, activityId);
-        Activity.Definition valid = validate(definition);
+        Activity.Definition valid = validate(input.toDefinition());
         if (activity.isQuiz() != valid.kind().isQuiz()) {
             throw ApplicationException.businessRule("Una actividad no se puede convertir en quiz ni un quiz en "
                     + "actividad; crea una nueva.");
