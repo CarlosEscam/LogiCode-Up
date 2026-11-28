@@ -9,6 +9,7 @@ import co.edu.unipamplona.logicode.activities.application.ActivityCatalog;
 import co.edu.unipamplona.logicode.grading.domain.AiEvaluation;
 import co.edu.unipamplona.logicode.grading.domain.AiGradingJob;
 import co.edu.unipamplona.logicode.grading.domain.AiGradingPolicy;
+import co.edu.unipamplona.logicode.grading.domain.PublicationPolicy;
 import co.edu.unipamplona.logicode.grading.domain.Grade;
 import co.edu.unipamplona.logicode.grading.domain.GradeSource;
 import co.edu.unipamplona.logicode.grading.domain.ReviewReason;
@@ -236,21 +237,24 @@ public class RunAiGrading {
         Grade grade = processing.get();
         if (result.unreadable()) {
             grade.sendToReview(ReviewReason.UNSUPPORTED, now);
-        } else if (result.decision().publishes() && calibrating(grade)) {
-            grade.sendToReview(ReviewReason.CALIBRATION, now);
-        } else if (result.decision().publishes()) {
+            grades.save(grade);
+            return;
+        }
+        PublicationPolicy.Verdict verdict = policyFor(grade).decide(result.decision());
+        if (verdict.publish()) {
             changes.save(grade.publish(result.decision().score(), result.evaluation().getFeedback(), GradeSource.AI,
                     null, now));
         } else {
-            grade.sendToReview(result.decision().reviewReason(), now);
+            grade.sendToReview(verdict.reason(), now);
         }
         grades.save(grade);
     }
 
     /** En un curso en calibración la IA no publica sola (T-90); sin curso conocido, se asume en calibración. */
-    private boolean calibrating(Grade grade) {
-        return catalog.submission(grade.getSubmissionId()).map(s -> calibration.isCalibrating(s.courseId()))
-                .orElse(true);
+    private PublicationPolicy policyFor(Grade grade) {
+        boolean calibrating = catalog.submission(grade.getSubmissionId())
+                .map(s -> calibration.isCalibrating(s.courseId())).orElse(true);
+        return calibrating ? PublicationPolicy.CALIBRATION : PublicationPolicy.AUTOMATIC;
     }
 
     private static long elapsedMs(long startedNanos) {
