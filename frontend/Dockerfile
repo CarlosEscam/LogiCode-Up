@@ -13,6 +13,7 @@ FROM nginx:1.30-alpine
 RUN apk add --no-cache openssl
 COPY nginx/logicode.conf /etc/nginx/logicode.conf
 COPY nginx/http.conf /etc/nginx/conf.d/default.conf
+COPY nginx/backend-upstream.conf /etc/nginx/conf.d/backend-upstream.conf
 COPY --chmod=755 nginx/https.sh /docker-entrypoint.d/40-logicode-https.sh
 COPY --from=build /app/dist /usr/share/nginx/html
 # nginx 1.30 es la rama estable; la 1.29 ya no recibe parches (Trivy: 51 CVE altos o críticos en su Alpine 3.23, T-98).
