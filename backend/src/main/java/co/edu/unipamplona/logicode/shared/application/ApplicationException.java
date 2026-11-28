@@ -18,7 +18,9 @@ public class ApplicationException extends RuntimeException {
         /** 422: se incumple una regla de negocio. */
         BUSINESS_RULE,
         /** 429: se superó un límite de solicitudes. */
-        TOO_MANY_REQUESTS
+        TOO_MANY_REQUESTS,
+        /** 503: una dependencia (base de datos, almacenamiento de archivos) no responde; no es culpa de quien pide. */
+        UNAVAILABLE
     }
 
     private final Kind kind;
@@ -58,5 +60,9 @@ public class ApplicationException extends RuntimeException {
 
     public static ApplicationException tooManyRequests(String message) {
         return new ApplicationException(Kind.TOO_MANY_REQUESTS, message);
+    }
+
+    public static ApplicationException unavailable(String message) {
+        return new ApplicationException(Kind.UNAVAILABLE, message);
     }
 }

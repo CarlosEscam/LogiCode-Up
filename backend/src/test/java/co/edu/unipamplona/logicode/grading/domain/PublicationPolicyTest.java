@@ -41,4 +41,14 @@ class PublicationPolicyTest {
                     .isEqualTo(new PublicationPolicy.Verdict(false, ReviewReason.ILLEGIBLE));
         }
     }
+
+    @Test
+    void aCourseThatAsksForNinetyPercentSendsEightyFiveToTheTeacher() {
+        PublicationPolicy ninety = PublicationPolicy.automatic(new PublicationThreshold(90));
+        assertThat(ninety.decide(decision(true, 85)))
+                .isEqualTo(new PublicationPolicy.Verdict(false, ReviewReason.LOW_CONFIDENCE));
+        assertThat(ninety.decide(decision(true, 90))).isEqualTo(new PublicationPolicy.Verdict(true, null));
+        assertThat(ninety.decide(decision(true, 79)))
+                .isEqualTo(new PublicationPolicy.Verdict(false, ReviewReason.LOW_CONFIDENCE));
+    }
 }

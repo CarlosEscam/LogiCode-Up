@@ -70,6 +70,7 @@ public class RunAiGrading {
     private final GradingProvider provider;
     private final AiGradingSettings settings;
     private final CalibrateAi calibration;
+    private final ConfigureAiPublication publication;
     private final TransactionTemplate transaction;
     private final TransactionTemplate readOnly;
     private final Clock clock;
@@ -77,7 +78,8 @@ public class RunAiGrading {
     public RunAiGrading(AiGradingJobRepository jobs, AiEvaluationRepository evaluations, GradeRepository grades,
             GradeChangeRepository changes, RubricRepository rubrics, ActivityCatalog catalog,
             AiSubmissionContent content, GradingProvider provider, AiGradingSettings settings,
-            CalibrateAi calibration, PlatformTransactionManager transactionManager, Clock clock) {
+            CalibrateAi calibration, ConfigureAiPublication publication, PlatformTransactionManager transactionManager,
+            Clock clock) {
         this.jobs = jobs;
         this.evaluations = evaluations;
         this.grades = grades;
@@ -88,6 +90,7 @@ public class RunAiGrading {
         this.provider = provider;
         this.settings = settings;
         this.calibration = calibration;
+        this.publication = publication;
         this.transaction = new TransactionTemplate(transactionManager);
         this.readOnly = new TransactionTemplate(transactionManager);
         this.readOnly.setReadOnly(true);
@@ -250,11 +253,16 @@ public class RunAiGrading {
         grades.save(grade);
     }
 
-    /** En un curso en calibración la IA no publica sola (T-90); sin curso conocido, se asume en calibración. */
+    /**
+     * En un curso en calibración la IA no publica sola (T-90); sin curso conocido, se asume en calibración. Si no, publica
+     * con el umbral del curso (CR-01).
+     */
     private PublicationPolicy policyFor(Grade grade) {
-        boolean calibrating = catalog.submission(grade.getSubmissionId())
-                .map(s -> calibration.isCalibrating(s.courseId())).orElse(true);
-        return calibrating ? PublicationPolicy.CALIBRATION : PublicationPolicy.AUTOMATIC;
+        Optional<UUID> course = catalog.submission(grade.getSubmissionId()).map(ActivityCatalog.SubmissionInfo::courseId);
+        if (course.isEmpty() || calibration.isCalibrating(course.get())) {
+            return PublicationPolicy.CALIBRATION;
+        }
+        return PublicationPolicy.automatic(publication.thresholdFor(course.get()));
     }
 
     private static long elapsedMs(long startedNanos) {

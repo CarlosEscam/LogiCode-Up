@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import co.edu.unipamplona.logicode.grading.application.BrowseGrades;
 import co.edu.unipamplona.logicode.grading.application.CalibrateAi;
+import co.edu.unipamplona.logicode.grading.application.ConfigureAiPublication;
 import co.edu.unipamplona.logicode.grading.application.GradeDetail;
 import co.edu.unipamplona.logicode.grading.application.GradeSubmissions;
 import co.edu.unipamplona.logicode.grading.application.BlockChallengeData;
@@ -19,6 +20,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -49,6 +52,10 @@ public class GradingController {
             @Size(max = 20) List<@Valid TestCaseRequest> testCases, BlockChallengeData blockChallenge) {
     }
 
+    /** CR-01: confianza mínima para que la IA publique sola en el curso, de 80 a 100. */
+    public record AiPublicationRequest(@NotNull @Min(0) @Max(100) Integer threshold) {
+    }
+
     public record GradeRequest(@NotNull @Digits(integer = 1, fraction = 1) BigDecimal score,
             @Size(max = 5000) String feedback) {
     }
@@ -57,13 +64,15 @@ public class GradingController {
     private final GradeSubmissions gradeSubmissions;
     private final BrowseGrades browseGrades;
     private final CalibrateAi calibrateAi;
+    private final ConfigureAiPublication configureAiPublication;
 
     public GradingController(ManageRubrics manageRubrics, GradeSubmissions gradeSubmissions,
-            BrowseGrades browseGrades, CalibrateAi calibrateAi) {
+            BrowseGrades browseGrades, CalibrateAi calibrateAi, ConfigureAiPublication configureAiPublication) {
         this.manageRubrics = manageRubrics;
         this.gradeSubmissions = gradeSubmissions;
         this.browseGrades = browseGrades;
         this.calibrateAi = calibrateAi;
+        this.configureAiPublication = configureAiPublication;
     }
 
     @GetMapping("/activities/{activityId}/rubric")
@@ -119,6 +128,19 @@ public class GradingController {
     @Operation(summary = "Reabrir la calibración: el docente vuelve a confirmar cada nota de la IA")
     public CalibrateAi.View reopenAiCalibration(@CurrentActor Actor actor, @PathVariable UUID courseId) {
         return calibrateAi.reopen(actor, courseId);
+    }
+
+    @GetMapping("/courses/{courseId}/ai-publication")
+    @Operation(summary = "Confianza mínima con la que la IA publica sola en el curso (CR-01)")
+    public ConfigureAiPublication.View aiPublication(@CurrentActor Actor actor, @PathVariable UUID courseId) {
+        return configureAiPublication.status(actor, courseId);
+    }
+
+    @PutMapping("/courses/{courseId}/ai-publication")
+    @Operation(summary = "Cambiar la confianza mínima para publicar sola (80 a 100); repetir el mismo valor no cambia nada")
+    public ConfigureAiPublication.View changeAiPublication(@CurrentActor Actor actor, @PathVariable UUID courseId,
+            @Valid @RequestBody AiPublicationRequest request) {
+        return configureAiPublication.change(actor, courseId, request.threshold());
     }
 
     @GetMapping("/courses/{courseId}/grades/mine")

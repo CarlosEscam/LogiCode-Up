@@ -7,12 +7,14 @@ import java.util.Map;
 import co.edu.unipamplona.logicode.shared.application.ApplicationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -36,7 +38,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             ApplicationException.Kind.NOT_FOUND, HttpStatus.NOT_FOUND,
             ApplicationException.Kind.CONFLICT, HttpStatus.CONFLICT,
             ApplicationException.Kind.BUSINESS_RULE, HttpStatus.UNPROCESSABLE_CONTENT,
-            ApplicationException.Kind.TOO_MANY_REQUESTS, HttpStatus.TOO_MANY_REQUESTS);
+            ApplicationException.Kind.TOO_MANY_REQUESTS, HttpStatus.TOO_MANY_REQUESTS,
+            ApplicationException.Kind.UNAVAILABLE, HttpStatus.SERVICE_UNAVAILABLE);
 
     private static final Map<HttpStatus, String> TITLES = Map.of(
             HttpStatus.UNAUTHORIZED, "Sesión requerida",
@@ -44,7 +47,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpStatus.NOT_FOUND, "Recurso no encontrado",
             HttpStatus.CONFLICT, "Conflicto",
             HttpStatus.UNPROCESSABLE_CONTENT, "Regla de negocio incumplida",
-            HttpStatus.TOO_MANY_REQUESTS, "Demasiadas solicitudes");
+            HttpStatus.TOO_MANY_REQUESTS, "Demasiadas solicitudes",
+            HttpStatus.SERVICE_UNAVAILABLE, "Servicio no disponible");
 
     @ExceptionHandler(ApplicationException.class)
     public ProblemDetail handleApplication(ApplicationException ex) {
@@ -90,6 +94,19 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "El recurso solicitado no existe.");
         problem.setTitle("Recurso no encontrado");
         return handleExceptionInternal(ex, problem, headers, status, request);
+    }
+
+    /**
+     * La base de datos no responde (guía 2 de Software III: antes salía como "Error interno"). Es un fallo técnico, no
+     * una regla incumplida: 503 para que la interfaz invite a intentar de nuevo.
+     */
+    @ExceptionHandler({DataAccessResourceFailureException.class, CannotCreateTransactionException.class})
+    public ProblemDetail handleDatabaseUnavailable(Exception ex) {
+        log.warn("La base de datos no responde: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
+                "La base de datos no responde. Intenta de nuevo en unos minutos.");
+        problem.setTitle(TITLES.get(HttpStatus.SERVICE_UNAVAILABLE));
+        return problem;
     }
 
     @ExceptionHandler(Exception.class)

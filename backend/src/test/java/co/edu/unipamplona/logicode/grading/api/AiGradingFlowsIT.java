@@ -590,6 +590,57 @@ class AiGradingFlowsIT {
         mvc.perform(get(grade(pseint)).cookie(ana)).andExpect(jsonPath("$.grade.score").value(5.0));
     }
 
+    /** CR-01: el docente puede pedir más confianza que el 80 % para que la IA publique sola en su curso. */
+    @Test
+    @Order(10)
+    void theTeacherCanAskForMoreConfidenceButNeverLessThanEightyPercent() throws Exception {
+        String publication = "/api/v1/courses/" + courseId + "/ai-publication";
+        mvc.perform(get(publication).cookie(teacher))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.threshold").value(80))
+                .andExpect(jsonPath("$.minimum").value(80))
+                .andExpect(jsonPath("$.updatedAt").doesNotExist())
+                .andExpect(jsonPath("$.canChange").value(true));
+        mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":79}"))
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.detail").value(org.hamcrest.Matchers.containsString("entre 80 % y 100 %")));
+        mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":101}")).andExpect(status().isBadRequest());
+        mvc.perform(json(put(publication).cookie(teacher), "{}")).andExpect(status().isBadRequest());
+        mvc.perform(json(put(publication).cookie(ana), "{\"threshold\":90}")).andExpect(status().isForbidden());
+
+        String first = mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":90}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.threshold").value(90))
+                .andReturn().getResponse().getContentAsString();
+        String again = mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":90}"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(again).isEqualTo(first);
+
+        for (String cedula : List.of("600001", "600004")) {
+            mvc.perform(json(put("/api/v1/activities/" + activityId + "/exceptions/" + userId(cedula)).cookie(teacher),
+                            "{\"extraAttempts\":2,\"reason\":\"Prueba del umbral por curso\"}"))
+                    .andExpect(status().isNoContent());
+        }
+        String below = submit(ana, photo());
+        PROVIDER.answer(true, 85, "6", "3");
+        assertThat(worker.processNext()).isTrue();
+        mvc.perform(get(grade(below)).cookie(teacher))
+                .andExpect(jsonPath("$.grade.status").value("PENDING_REVIEW"))
+                .andExpect(jsonPath("$.grade.reviewReason").value("LOW_CONFIDENCE"))
+                .andExpect(jsonPath("$.aiEvaluations[0].confidence").value(85));
+
+        String reached = submit(beto, photo());
+        PROVIDER.answer(true, 90, "6", "3");
+        assertThat(worker.processNext()).isTrue();
+        mvc.perform(get(grade(reached)).cookie(beto))
+                .andExpect(jsonPath("$.grade.status").value("PUBLISHED"))
+                .andExpect(jsonPath("$.grade.score").value(4.5));
+
+        mvc.perform(json(put(publication).cookie(teacher), "{\"threshold\":80}"))
+                .andExpect(jsonPath("$.threshold").value(80));
+    }
+
     /** PDF de una página con el texto dado, como lo exporta un procesador de texto. */
     static byte[] pdf(String... lines) throws IOException {
         try (PDDocument document = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {

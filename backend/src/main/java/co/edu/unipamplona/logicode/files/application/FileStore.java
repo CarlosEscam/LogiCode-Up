@@ -92,7 +92,9 @@ public class FileStore {
                     uploadedBy, now, retainUntil));
             return StoredFileInfo.of(saved);
         } catch (IOException e) {
-            throw new IllegalStateException("No fue posible guardar el archivo", e);
+            log.warn("No fue posible guardar el archivo en el almacenamiento", e);
+            throw ApplicationException.unavailable("No fue posible guardar el archivo: el almacenamiento no responde. "
+                    + "Intenta de nuevo en unos minutos.");
         } finally {
             storage.discard(staged);
         }
