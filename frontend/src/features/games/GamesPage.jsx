@@ -227,11 +227,11 @@ function GameArt({ gameKey }) {
     orden: <code>{'1. Leer a, b\n2. suma <- a + b\n3. Escribir suma'}</code>,
     dfd: (
       <svg viewBox="0 0 150 96" width="150" height="96" focusable="false">
-        <rect x="45" y="4" width="60" height="18" rx="9" fill="#fff" stroke="#2b2540" />
-        <path d="M75 22v10M75 54v10" stroke="#2b2540" />
-        <path d="M75 32l28 11-28 11-28-11z" fill="#fff" stroke="#2b2540" />
-        <rect x="45" y="64" width="60" height="20" fill="#eee6f5" stroke="#56378a" strokeDasharray="4 3" />
-        <text x="75" y="78" fontSize="10" textAnchor="middle" fill="#56378a">
+        <rect x="45" y="4" width="60" height="18" rx="9" fill="#fff" stroke="#1f2329" />
+        <path d="M75 22v10M75 54v10" stroke="#1f2329" />
+        <path d="M75 32l28 11-28 11-28-11z" fill="#fff" stroke="#1f2329" />
+        <rect x="45" y="64" width="60" height="20" fill="#f4eaea" stroke="#ad3333" strokeDasharray="4 3" />
+        <text x="75" y="78" fontSize="10" textAnchor="middle" fill="#ad3333">
           ?
         </text>
       </svg>

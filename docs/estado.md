@@ -23,6 +23,7 @@ Leyenda: **Implementado** = existe en el código y tiene prueba o verificación.
 | Ampliación · Excel y PDF (P-07, P-08) | Implementada, pendiente de revisión | Aprobada el 27 de octubre junto con RF-12. Detalle abajo |
 | Ampliación · juegos con más niveles y personajes del robot | Implementada; Carlos aprobó los 20 niveles y los personajes y pidió más niveles en todos los juegos (27 de octubre) | Detalle abajo |
 | Ampliación · rediseño visual con el Canva | Implementada, pendiente de revisión | Carlos aprobó la maqueta el 27 de octubre. Detalle abajo |
+| Ampliación · colores de la Universidad de Pamplona | Implementada, pendiente de revisión | Carlos eligió la opción B (rojo dominante) entre dos maquetas el 29 de noviembre. Detalle abajo |
 | Ampliación · archivos en MinIO (P-05) y remitente de Brevo (P-06) | Implementada y en uso | Carlos decidió las dos y las instaló en su equipo el 1 de noviembre; los correos de Brevo llegan. Detalle abajo |
 | Ampliación · juegos como catálogo (estilo Biblioteca) | Implementada, pendiente de revisión | Carlos aprobó la maqueta el 28 de octubre. Detalle abajo |
 | Ampliación · juego de Arduino, matrices y textos en PSeInt, ciclos en DFD | Implementada, **pendiente de revisión de Carlos** | Carlos lo pidió el 28 de octubre para cubrir los temas más flojos. Detalle abajo |
@@ -164,6 +165,14 @@ Solo documentación: no cambia código de la aplicación. Todo se revisó contra
 | Biblioteca y foro | Implementado | Los filtros van en una barra dentro de la franja. La biblioteca muestra cada material como tarjeta con su formato; el foro muestra las iniciales del autor y el número de respuestas a la derecha, y el formulario "Abrir un hilo" al lado de la lista en el computador |
 | Mis notas | Implementado | El avance parcial resalta en morado y la nota definitiva queda aparte |
 | Textos y campos | Sin cambios | Se conservaron los nombres de campos, botones y mensajes de LogiCode |
+
+### Colores de la Universidad de Pamplona (29 de noviembre)
+
+| Elemento | Estado | Notas |
+| --- | --- | --- |
+| Paleta | Implementado | Reemplaza el crema, lavanda y morado de las filas de arriba. Colores corporativos: rojo `#ad3333` como color principal (barra superior, botones y enlaces, `--color-primary`), azul `#003366` de apoyo (títulos, opción actual del menú, línea bajo la barra, cifras del Control, lo ya calificado y la tarjeta Próxima clase, `--color-secondary`) y gris `#DADADA` en bordes y franjas. Letras y formas no cambian |
+| Contraste | Implementado | WCAG AA: blanco sobre azul 12,6:1, blanco sobre rojo 6,4:1, rojo sobre la franja gris 5,4:1, azul sobre la franja 10,7:1 |
+| Rojo de la marca y rojo de error | Decisión aprobada | Se parecen (`#ad3333` y `#a3242f`). Por eso lo calificado y las cifras van en azul y el rojo queda para acciones y alertas |
 
 ### Verificación realizada (rediseño)
 
