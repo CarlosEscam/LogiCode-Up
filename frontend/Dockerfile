@@ -10,7 +10,8 @@ RUN npm run build
 # Rama estable 1.30: la 1.29 ya no recibe parches (Trivy: 51 CVE altos o críticos en su Alpine 3.23; 0 en esta, T-98).
 FROM nginx:1.30-alpine
 # openssl: crea el certificado local del piloto la primera vez (nginx/https.sh).
-RUN apk add --no-cache openssl
+# apk upgrade: trae los parches de Alpine que la imagen de nginx aún no incluye (Trivy: libxml2 2.13.9-r3, 6 CVE altos).
+RUN apk upgrade --no-cache && apk add --no-cache openssl
 COPY nginx/logicode.conf /etc/nginx/logicode.conf
 COPY nginx/http.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=755 nginx/https.sh /docker-entrypoint.d/40-logicode-https.sh
