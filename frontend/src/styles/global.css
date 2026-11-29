@@ -1,5 +1,6 @@
-/* Diseño tomado del Canva aprobado por Carlos (2026-10-27): fondo crema, franja lavanda bajo la barra superior,
-   títulos con serifa y morado como único color de acento. Las fuentes van dentro de la app (public/fonts,
+/* Colores de la Universidad de Pamplona (opción B, elegida por Carlos el 2026-11-29): rojo #ad3333 dominante
+   (barra superior, botones y enlaces), azul #003366 de apoyo (títulos, cifras y lo ya calificado) y gris #DADADA
+   en bordes. Letras y formas siguen del Canva aprobado (2026-10-27). Las fuentes van dentro de la app (public/fonts,
    licencia OFL) porque la CSP solo permite archivos propios y el piloto puede no tener internet. */
 @font-face {
   font-family: 'Fraunces';
@@ -23,18 +24,19 @@
 }
 
 :root {
-  --color-bg: #faf7f1;
-  --color-surface: #fffdf8;
-  --color-band: #eee6f5;
-  --color-band-strong: #ddd0ec;
-  --color-text: #2b2540;
-  --color-muted: #5f5770;
-  --color-primary: #56378a;
-  --color-eyebrow: #6c5198;
+  --color-bg: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-band: #ececec;
+  --color-band-strong: #dadada;
+  --color-text: #1f2329;
+  --color-muted: #555b63;
+  --color-primary: #ad3333;
+  --color-secondary: #003366;
+  --color-eyebrow: var(--color-secondary);
   --color-ok: #1f6b45;
   --color-error: #a3242f;
-  --color-border: #e2dbe9;
-  --color-input: #c3b8d2;
+  --color-border: #dadada;
+  --color-input: #b0b0b0;
   --radius: 18px;
   --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
@@ -51,6 +53,11 @@ h3 {
   font-family: var(--font-display);
   font-weight: 600;
   text-wrap: balance;
+}
+
+h1,
+h2 {
+  color: var(--color-secondary);
 }
 
 :focus-visible {
@@ -125,8 +132,8 @@ body {
   align-items: center;
   gap: 0.5rem 1.25rem;
   padding: 0.5rem 1.5rem;
-  background: var(--color-bg);
-  border-bottom: 1.5px solid var(--color-text);
+  background: var(--color-primary);
+  border-bottom: 4px solid var(--color-secondary);
 }
 
 .topbar__brand {
@@ -134,7 +141,7 @@ body {
   flex: none;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-text);
+  color: #fff;
   font: 500 1rem var(--font-code);
   text-decoration: none;
 }
@@ -145,7 +152,7 @@ body {
 }
 
 .topbar__cursor {
-  color: var(--color-primary);
+  color: var(--color-border);
   animation: cursor-blink 1.1s steps(1) infinite;
 }
 
@@ -172,18 +179,18 @@ body {
   gap: 0.0625rem;
   padding: 0.375rem 0.75rem;
   border-radius: 999px;
-  color: var(--color-text);
+  color: #fff;
   font-size: 0.82rem;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .topbar__nav a:hover {
-  background: var(--color-band);
+  background: rgb(255 255 255 / 16%);
 }
 
 .topbar__nav a[aria-current='page'] {
-  background: var(--color-primary);
+  background: var(--color-secondary);
   color: #fff;
 }
 
@@ -201,14 +208,19 @@ body {
 }
 
 .topbar__who {
-  color: var(--color-muted);
+  color: #fbe3e3;
   font-size: 0.85rem;
   text-decoration: none;
 }
 
 .topbar__who strong {
-  color: var(--color-text);
+  color: #fff;
   font-weight: 500;
+}
+
+.topbar .button--secondary {
+  border-color: #fff;
+  color: #fff;
 }
 
 .topbar__who:hover,
@@ -513,7 +525,7 @@ td {
 }
 
 .badge--private {
-  background: #ece9f0;
+  background: #f4eaea;
   color: var(--color-muted);
 }
 
@@ -534,9 +546,9 @@ td {
 }
 
 .next-class {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: #f3eefb;
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: #f4eaea;
 }
 
 .next-class h2 {
@@ -545,7 +557,7 @@ td {
 }
 
 .next-class a {
-  color: #e2d3ff;
+  color: #e2c6c6;
 }
 
 .subform {
@@ -647,7 +659,7 @@ progress {
 }
 
 .badge--muted {
-  background: #ece9f0;
+  background: #f4eaea;
   color: var(--color-muted);
 }
 
@@ -801,7 +813,7 @@ progress {
   margin: 0.25rem 0;
   padding: 0.6rem 0.75rem;
   background: var(--color-text);
-  color: #efe9f7;
+  color: #f4eaea;
   border-radius: 8px;
   white-space: pre-wrap;
   overflow-x: auto;
@@ -1003,7 +1015,7 @@ td .console {
   place-items: center;
   border-radius: 6px;
   font-size: 1.3rem;
-  background: #f3eff7;
+  background: #f4eaea;
   color: var(--color-primary);
 }
 
@@ -1017,7 +1029,7 @@ td .console {
 }
 
 .robot-cell--visited {
-  background: #d8c9ee;
+  background: #e2c6c6;
 }
 
 .robot-cell--crash {
@@ -1085,7 +1097,7 @@ td .console {
   padding: 0.35rem 0.5rem;
   border-radius: 8px;
   border-left: 5px solid var(--color-primary);
-  background: #f4eefb;
+  background: #f4eaea;
 }
 
 .block--repetir,
@@ -1150,7 +1162,7 @@ td .console {
 }
 
 .order-line--fixed {
-  background: #ece9f0;
+  background: #f4eaea;
   color: var(--color-muted);
 }
 
@@ -1270,7 +1282,7 @@ td .console {
   text-transform: uppercase;
 }
 
-/* Encabezado de página: franja lavanda de borde a borde pegada a la barra superior. */
+/* Encabezado de página: franja gris de borde a borde pegada a la barra superior. */
 .page-head,
 .card.page-head {
   margin-top: -2rem;
@@ -1282,13 +1294,17 @@ td .console {
   clip-path: inset(0 -100vmax);
 }
 
+.page-head:not(.card) {
+  border-bottom: 3px solid var(--color-secondary);
+}
+
 .card.page-head h1 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.9rem, 5vw, 2.6rem);
   line-height: 1.1;
 }
 
-/* Pestañas que cierran la franja: la elegida se une con el fondo crema de abajo. */
+/* Pestañas que cierran la franja: la elegida se une con el fondo claro de abajo. */
 .card.page-head:has(> .tabs:last-child) {
   padding-bottom: 0;
 }
@@ -1416,8 +1432,8 @@ td .console {
   padding: 22% 9% 9%;
   overflow: hidden;
   border-radius: 200px 200px 24px 24px;
-  background: radial-gradient(120% 90% at 30% 10%, #7d5fb0 0%, #56378a 55%, #3f2768 100%);
-  color: #efe6fb;
+  background: radial-gradient(120% 90% at 30% 10%, #c25050 0%, #ad3333 55%, #7a2222 100%);
+  color: #f4eaea;
   font: 500 clamp(0.7rem, 1.4vw, 0.9rem) / 1.8 var(--font-code);
   white-space: pre;
 }
@@ -1694,7 +1710,7 @@ td .console {
 
 .game-art--salida {
   background: var(--color-text);
-  color: #efe9f7;
+  color: #f4eaea;
 }
 
 .game-art--error {
@@ -1709,7 +1725,7 @@ td .console {
 }
 
 .game-art--escritorio {
-  background: #e8e2fb;
+  background: #f4eaea;
 }
 
 .game-art--orden {
@@ -1846,11 +1862,11 @@ td .console {
 }
 
 .badge--next {
-  background: var(--color-text);
+  background: var(--color-secondary);
   color: #fff;
 }
 
-/* Mis notas: el avance parcial resalta en morado; la definitiva queda aparte. */
+/* Mis notas: el avance parcial resalta con el color principal; la definitiva queda aparte. */
 .grade-summary p:first-child {
   border-color: var(--color-primary);
   background: var(--color-primary);
@@ -1858,7 +1874,7 @@ td .console {
 }
 
 .grade-summary p:first-child small {
-  color: #e4d9f5;
+  color: #e2c6c6;
 }
 
 .grade-summary strong {
@@ -2067,7 +2083,7 @@ td .console {
   padding: 0.35rem 0.5rem;
   border-radius: 8px;
   border-left: 5px solid var(--color-primary);
-  background: #f4eefb;
+  background: #f4eaea;
 }
 
 .step--error {
@@ -2112,11 +2128,11 @@ td .console {
 
 /* Colores por categoría: DFD (entrada/salida, proceso, decisión, ciclo) y Scratch (sensores, apariencia, variables, control). */
 .step--io { border-left-color: #1f7a8c; background: #e6f3f5; }
-.step--process { border-left-color: var(--color-primary); background: #f4eefb; }
+.step--process { border-left-color: var(--color-primary); background: #f4eaea; }
 .step--control { border-left-color: #b45309; background: #fffbeb; }
 .step--loop { border-left-color: #a3242f; background: #fdf0f1; }
 .step--sensing { border-left-color: #0f6fa8; background: #e5f2fb; }
-.step--looks { border-left-color: #6d3fc0; background: #f1ebfb; }
+.step--looks { border-left-color: #c25050; background: #f4eaea; }
 .step--variables { border-left-color: #c2570c; background: #fff1e6; }
 
 .step-button.step--io,
@@ -2173,7 +2189,7 @@ td .console {
 }
 
 .arduino-pin .page__note {
-  color: #d9cdeb;
+  color: #e2c6c6;
 }
 
 .arduino-led {
@@ -2377,7 +2393,7 @@ td .console {
 }
 
 .ide-console__prompt {
-  color: #c9b6ee;
+  color: #e2c6c6;
   font-weight: 700;
 }
 
@@ -2386,7 +2402,7 @@ td .console {
   min-width: 0;
   padding: 0.15rem 0.3rem;
   border: none;
-  border-bottom: 1px solid #c9b6ee;
+  border-bottom: 1px solid #e2c6c6;
   background: transparent;
   color: var(--ide-text);
   font: inherit;
@@ -2553,17 +2569,17 @@ td .console {
   min-height: 7rem;
   max-height: 16rem;
   background: var(--color-text);
-  color: #efe9f7;
+  color: #f4eaea;
 }
 
 .ide .ide-console__typed,
 .dfd-ide .ide-console__typed {
-  color: #c9b6ee;
+  color: #e2c6c6;
 }
 
 .ide .ide-console__input,
 .dfd-ide .ide-console__input {
-  color: #efe9f7;
+  color: #f4eaea;
 }
 
 
@@ -2590,7 +2606,7 @@ td .console {
 /* Figuras del DFD con los colores de LogiCode (mismos tonos que los pasos del emulador). */
 .dfd__shape--terminal { fill: #e7f4ec; stroke: var(--color-ok); }
 .dfd__shape--io { fill: #e6f3f5; stroke: #1f7a8c; }
-.dfd__shape--process { fill: #f4eefb; stroke: var(--color-primary); }
+.dfd__shape--process { fill: #f4eaea; stroke: var(--color-primary); }
 .dfd__shape--decision { fill: #fffbeb; stroke: #b45309; }
 .dfd__shape--loop { fill: #fdf0f1; stroke: #a3242f; }
 
@@ -2605,7 +2621,7 @@ td .console {
 .dfd__node:focus-visible .dfd__shape,
 .dfd__shape--selected {
   stroke-width: 3.5;
-  filter: drop-shadow(0 0 4px rgb(86 55 138 / 45%));
+  filter: drop-shadow(0 0 4px rgb(173 51 51 / 45%));
 }
 
 .dfd__slot {
@@ -3089,7 +3105,7 @@ td .console {
 }
 
 .scratch-stage__bg {
-  fill: #fdfbff;
+  fill: #f4eaea;
 }
 
 .scratch-stage__floor {
@@ -3121,7 +3137,7 @@ td .console {
   max-height: 12rem;
   border-radius: 8px;
   background: var(--color-text);
-  color: #efe9f7;
+  color: #f4eaea;
 }
 
 .scratch-stage-column .ide-console__title {
@@ -3133,24 +3149,24 @@ td .console {
 }
 
 .scratch-stage-column .ide-console__typed {
-  color: #c9b6ee;
+  color: #e2c6c6;
 }
 
 .scratch-stage-column .ide-console__input {
   flex: 1;
   border: none;
-  border-bottom: 1px solid #c9b6ee;
+  border-bottom: 1px solid #e2c6c6;
   background: transparent;
-  color: #efe9f7;
+  color: #f4eaea;
   font: inherit;
 }
 
 /* Logi, el personaje de LogiCode en el escenario. */
-.logi__body { fill: var(--color-primary); stroke: #3d2766; stroke-width: 2; }
-.logi__screen { fill: #eee6f5; }
+.logi__body { fill: var(--color-primary); stroke: #7a2222; stroke-width: 2; }
+.logi__screen { fill: #f4eaea; }
 .logi__eye { fill: var(--color-text); }
 .logi__smile { fill: none; stroke: var(--color-text); stroke-width: 2; stroke-linecap: round; }
-.logi__antenna { stroke: #3d2766; stroke-width: 3; }
+.logi__antenna { stroke: #7a2222; stroke-width: 3; }
 .logi__light { fill: #f2b84b; }
 
 /* ---------- Usabilidad: grupos de actividades del estudiante ---------- */
@@ -3213,7 +3229,7 @@ td .console {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
-  box-shadow: 0 8px 24px rgb(43 37 64 / 0.12);
+  box-shadow: 0 8px 24px rgb(31 35 41 / 0.12);
 }
 
 .overview--color div {
@@ -3229,9 +3245,10 @@ td .console {
   background: #fee2e2;
 }
 
-.overview--color dd {
+.overview--color dd,
+.overview--color dd a {
   font-family: var(--font-display);
-  color: var(--color-primary);
+  color: var(--color-secondary);
 }
 
 .progress-bar {
@@ -3243,8 +3260,9 @@ td .console {
   background: var(--color-band);
 }
 
+/* Lo calificado va en azul: el rojo de la marca se parece al de lo vencido. */
 .progress-bar__graded {
-  background: var(--color-primary);
+  background: var(--color-secondary);
 }
 
 .progress-bar__review {
@@ -3255,7 +3273,7 @@ td .console {
   background: var(--color-error);
 }
 
-/* Panel de administración (2026-11-12): cifras agrupadas en tarjetas lavanda; ámbar si hay algo pendiente. */
+/* Panel de administración (2026-11-12): cifras agrupadas en tarjetas de color; ámbar si hay algo pendiente. */
 .overview__title {
   margin: 1.25rem 0 0.5rem;
   font-size: 1rem;

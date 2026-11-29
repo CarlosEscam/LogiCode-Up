@@ -24,8 +24,8 @@ export function Icon({ name }) {
 export function Logo() {
   return (
     <svg className="topbar__logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <circle cx="20" cy="20" r="19" fill="#eee6f5" stroke="#56378a" strokeWidth="2" />
-      <path d="M14 13 L8 20 L14 27 M26 13 L32 20 L26 27 M22.5 11 L17.5 29" fill="none" stroke="#56378a" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="20" cy="20" r="19" fill="#fff" stroke="#003366" strokeWidth="2" />
+      <path d="M14 13 L8 20 L14 27 M26 13 L32 20 L26 27 M22.5 11 L17.5 29" fill="none" stroke="#ad3333" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
