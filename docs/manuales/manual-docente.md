@@ -1,6 +1,6 @@
-# Manual del docente · LogiCode
+# Manual del docente · FraileCode
 
-LogiCode reúne el curso de Pensamiento Computacional: temas y materiales, actividades con rúbrica, entregas, calificación (manual, automática con casos de prueba y quizzes, y con IA), planilla de notas y foro. Este manual sigue el orden en que se prepara y se lleva un curso.
+FraileCode reúne el curso de Pensamiento Computacional: temas y materiales, actividades con rúbrica, entregas, calificación (manual, automática con casos de prueba y quizzes, y con IA), planilla de notas y foro. Este manual sigue el orden en que se prepara y se lleva un curso.
 
 ## 1. Tu cuenta de docente
 
@@ -22,7 +22,7 @@ La barra superior tiene un icono por opción: **Inicio, Cursos, Biblioteca, Jueg
 
    *Importar la lista desde Excel. Captura tomada antes del rediseño visual; los textos y pasos son los mismos.*
 3. Inscribir una cédula también la **habilita** para registrarse. La lista muestra quién ya se registró ("Registrado") y quién no ("Pendiente"). **Retirar** saca a un estudiante del curso.
-4. Comparte con el grupo la dirección de LogiCode y el [manual del estudiante](manual-estudiante.md).
+4. Comparte con el grupo la dirección de FraileCode y el [manual del estudiante](manual-estudiante.md).
 
 ## 3. Temas y materiales
 

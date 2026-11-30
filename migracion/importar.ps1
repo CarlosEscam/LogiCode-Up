@@ -1,4 +1,4 @@
-﻿# LogiCode · restaura en este PC el paquete creado con exportar.ps1 (volumenes de base de datos y archivos subidos).
+﻿# FraileCode · restaura en este PC el paquete creado con exportar.ps1 (volumenes de base de datos y archivos subidos).
 # Uso, desde la carpeta del proyecto ya descomprimida, con el .env copiado y Docker Desktop abierto:
 #   powershell -ExecutionPolicy Bypass -File .\importar.ps1 -Paquete C:\ruta\LogiCode-paquete
 # Plan B: con -DesdeDump la base de datos se carga desde base-de-datos.dump (pg_restore) en vez de la copia del volumen.
@@ -55,8 +55,8 @@ if ($DesdeDump) {
 
 $perfil = @()
 if (Select-String -Path ".env" -Pattern '^\s*LOGICODE_AI_ENABLED\s*=\s*true' -Quiet) { $perfil = @("--profile", "ia") }
-Paso "Construyendo e iniciando LogiCode (la primera vez tarda varios minutos)"
+Paso "Construyendo e iniciando FraileCode (la primera vez tarda varios minutos)"
 docker compose @perfil up -d --build --wait; Revisar "docker compose up"
 
-Paso "Listo. LogiCode quedo con los mismos datos del otro PC."
+Paso "Listo. FraileCode quedo con los mismos datos del otro PC."
 docker compose @perfil ps

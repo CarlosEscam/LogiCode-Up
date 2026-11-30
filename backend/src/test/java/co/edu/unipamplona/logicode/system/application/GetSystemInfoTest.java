@@ -21,7 +21,7 @@ class GetSystemInfoTest {
 
         SystemInfo info = useCase.execute();
 
-        assertThat(info.application()).isEqualTo("LogiCode");
+        assertThat(info.application()).isEqualTo("FraileCode");
         assertThat(info.version()).isEqualTo("0.1.0");
         assertThat(info.environment()).isEqualTo("test");
         assertThat(info.schemaVersion()).isEqualTo("1");

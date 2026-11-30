@@ -29,7 +29,7 @@ function PaletteIcon({ type }) {
   )
 }
 
-// Emulador de DFD con aspecto de editor de diagramas (como freeDFDWeb), con los colores de LogiCode: paleta de figuras a
+// Emulador de DFD con aspecto de editor de diagramas (como freeDFDWeb), con los colores de FraileCode: paleta de figuras a
 // la izquierda, lienzo en el centro, pseudocódigo en vivo a la derecha y panel de ejecución abajo. La figura se arrastra
 // a un «+» del diagrama (o se elige y se hace clic en el «+»); clic en una figura para editarla. Al ejecutar, el
 // diagrama se traduce a PSeInt y corre en el intérprete del servidor; Leer pide el dato en la consola.
@@ -234,7 +234,7 @@ export default function DfdEmulator() {
           <span>
             {countSteps(steps)} {countSteps(steps) === 1 ? 'figura' : 'figuras'}
           </span>
-          <span>DFD · LogiCode</span>
+          <span>DFD · FraileCode</span>
         </div>
       </div>
     </>

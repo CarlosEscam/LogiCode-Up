@@ -1,4 +1,4 @@
-# Fuentes de LogiCode
+# Fuentes de FraileCode
 
 Copias locales (subconjunto latino, formato woff2) descargadas de Google Fonts el 27 de octubre de 2026. Las tres se distribuyen con la SIL Open Font License 1.1 (https://openfontlicense.org), que permite usarlas, incluirlas en una aplicación y redistribuirlas.
 

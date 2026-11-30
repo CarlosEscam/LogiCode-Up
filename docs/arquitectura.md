@@ -1,10 +1,10 @@
-# Arquitectura técnica de LogiCode
+# Arquitectura técnica de FraileCode
 
 > Fuente de requisitos: `LogiCode - Especificacion para Claude Code.md`, sección 7. Estado de cada pieza: [estado.md](estado.md). Revisado contra el código el 2 de noviembre de 2026 (commit `85dca33` y migraciones `V1` a `V9`; la `V10` de la calibración de la IA se agregó el 4 de noviembre).
 
 ## Vista general
 
-LogiCode es un **monolito modular**: un único backend Spring Boot con módulos internos, una interfaz React servida por Nginx y una base de datos PostgreSQL, todo ejecutado con Docker Compose en un solo equipo.
+FraileCode es un **monolito modular**: un único backend Spring Boot con módulos internos, una interfaz React servida por Nginx y una base de datos PostgreSQL, todo ejecutado con Docker Compose en un solo equipo.
 
 ```mermaid
 flowchart LR

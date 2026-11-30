@@ -1,6 +1,6 @@
-# Instalación de LogiCode
+# Instalación de FraileCode
 
-Guía única para instalar LogiCode desde cero, ponerlo en marcha, cargar datos de demostración, encender la IA, configurar el correo, servirlo a la red del aula y llevarlo a otro equipo. Para la operación diaria del equipo servidor, ver el [manual técnico](manuales/manual-tecnico.md); para las variables una por una, el [README](../README.md#variables-de-entorno).
+Guía única para instalar FraileCode desde cero, ponerlo en marcha, cargar datos de demostración, encender la IA, configurar el correo, servirlo a la red del aula y llevarlo a otro equipo. Para la operación diaria del equipo servidor, ver el [manual técnico](manuales/manual-tecnico.md); para las variables una por una, el [README](../README.md#variables-de-entorno).
 
 ## 1. Requisitos
 
@@ -38,7 +38,7 @@ Edítalo y cambia como mínimo:
 | Variable | Qué poner |
 | --- | --- |
 | `DB_PASSWORD` | Una contraseña larga y propia para la base de datos. PostgreSQL la toma cuando crea la base por primera vez |
-| `MINIO_ROOT_PASSWORD` | Una contraseña propia para MinIO, donde se guardan los archivos (mínimo 8 caracteres). Sin ella LogiCode no arranca. MinIO la toma la primera vez; para cambiarla después hay que crear el volumen `minio-data` de nuevo |
+| `MINIO_ROOT_PASSWORD` | Una contraseña propia para MinIO, donde se guardan los archivos (mínimo 8 caracteres). Sin ella FraileCode no arranca. MinIO la toma la primera vez; para cambiarla después hay que crear el volumen `minio-data` de nuevo |
 | `INITIAL_ADMIN_1_CEDULA`, `INITIAL_ADMIN_1_NAME`, `INITIAL_ADMIN_1_EMAIL` | Cédula, nombre y correo de la primera cuenta inicial (privilegio completo) |
 | `INITIAL_ADMIN_2_*` | Los de la segunda cuenta inicial. Para una prueba se pueden dejar vacíos |
 | `LOGICODE_PUBLIC_URL` | La dirección con la que se abre la interfaz (por defecto `http://localhost:3000`); aparece en los enlaces de los correos |
@@ -135,7 +135,7 @@ Sin Brevo, los correos de verificación y recuperación quedan como archivos en 
 
 ## 9. Modo piloto con HTTPS
 
-Para usar LogiCode desde los computadores y celulares de la red del aula, se suma `docker-compose.piloto.yml`: HTTPS en el puerto 443 (el 80 redirige), cookies seguras, documentación de la API apagada y una base de datos aparte. Resumen (detalle en [piloto.md](piloto.md)):
+Para usar FraileCode desde los computadores y celulares de la red del aula, se suma `docker-compose.piloto.yml`: HTTPS en el puerto 443 (el 80 redirige), cookies seguras, documentación de la API apagada y una base de datos aparte. Resumen (detalle en [piloto.md](piloto.md)):
 
 1. Averigua la IP del equipo servidor y pide que la reserven.
 2. Agrega a `.env`:
@@ -165,13 +165,13 @@ docker compose start backend
 
 Detalle en [respaldos/README.md](../respaldos/README.md). Las copias contienen datos personales y hashes de contraseñas.
 
-## 11. Pasar LogiCode a otro PC
+## 11. Pasar FraileCode a otro PC
 
 Hay dos situaciones distintas:
 
 | Quiero… | Usa |
 | --- | --- |
-| Probar LogiCode en otro equipo con una base vacía (y datos demo) | El código como bundle de Git ([11.1](#111-recibir-el-código-como-bundle)) |
+| Probar FraileCode en otro equipo con una base vacía (y datos demo) | El código como bundle de Git ([11.1](#111-recibir-el-código-como-bundle)) |
 | Mover una instalación que ya tiene usuarios, cursos, entregas y notas | El kit de migración `migracion/` ([11.2](#112-mover-una-instalación-con-sus-datos)) |
 
 ### 11.1 Recibir el código como bundle
@@ -194,7 +194,7 @@ La carpeta [`migracion/`](../migracion/) trae dos scripts de PowerShell (Windows
 | Paso | Dónde | Qué hace |
 | --- | --- | --- |
 | Copiar `exportar.ps1` e `importar.ps1` de `migracion/` a la raíz del proyecto | PC actual | Los scripts usan su propia carpeta como carpeta del proyecto |
-| `powershell -ExecutionPolicy Bypass -File .\exportar.ps1` (opcional `-ConIA` para llevar el modelo) | PC actual | Respalda la base con `pg_dump`, detiene LogiCode, copia los volúmenes de Docker, comprime la carpeta del proyecto sin `.env` ni `secrets/` y vuelve a arrancar. Deja todo en `%USERPROFILE%\LogiCode-paquete` |
+| `powershell -ExecutionPolicy Bypass -File .\exportar.ps1` (opcional `-ConIA` para llevar el modelo) | PC actual | Respalda la base con `pg_dump`, detiene FraileCode, copia los volúmenes de Docker, comprime la carpeta del proyecto sin `.env` ni `secrets/` y vuelve a arrancar. Deja todo en `%USERPROFILE%\LogiCode-paquete` |
 | Copiar a mano y por separado el `.env` y `secrets/` | Ambos | Tienen contraseñas y datos personales; no viajan en el paquete |
 | Descomprimir el proyecto, pegar el `.env` y ejecutar `importar.ps1 -Paquete <ruta del paquete>` | PC nuevo | Restaura los volúmenes (se niega si ya existen) y arranca; con `-DesdeDump` carga la base desde el `pg_dump` (plan B) |
 
@@ -219,6 +219,6 @@ Precauciones:
 | "La conexión no es privada" | Instala `logicode-ca.crt` en ese equipo ([piloto.md](piloto.md), sección 3) |
 | El script de datos demo se niega a cargar | La instalación está en modo piloto; usa una instalación de desarrollo ([datos-demo/README.md](../datos-demo/README.md)) |
 | *"la ejecución de scripts está deshabilitada"* al migrar | Ejecuta con `powershell -ExecutionPolicy Bypass -File ...` |
-| *"El volumen ... ya existe en este PC"* al importar | Ese PC ya tiene datos de LogiCode. Solo si no los necesitas: `docker compose down -v` y repite |
+| *"El volumen ... ya existe en este PC"* al importar | Ese PC ya tiene datos de FraileCode. Solo si no los necesitas: `docker compose down -v` y repite |
 
 Más casos en el [manual técnico](manuales/manual-tecnico.md#9-problemas-frecuentes).

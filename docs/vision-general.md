@@ -1,10 +1,10 @@
-# Visión general de LogiCode
+# Visión general de FraileCode
 
-LogiCode es una plataforma web para enseñar y practicar la lógica de programación en el curso de Pensamiento Computacional de primer semestre de la Universidad de Pamplona. Reúne en un solo lugar los temas y materiales del curso, las actividades con su rúbrica, las entregas, la calificación (manual, automática y con inteligencia artificial), la planilla de notas, los quizzes, un intérprete de PSeInt, juegos de práctica y un foro.
+FraileCode es una plataforma web para enseñar y practicar la lógica de programación en el curso de Pensamiento Computacional de primer semestre de la Universidad de Pamplona. Reúne en un solo lugar los temas y materiales del curso, las actividades con su rúbrica, las entregas, la calificación (manual, automática y con inteligencia artificial), la planilla de notas, los quizzes, un intérprete de PSeInt, juegos de práctica y un foro.
 
 Versión 1.2.0 (calidad, operación y observabilidad: CI local con puertas, despliegue con vuelta atrás, métricas, trazas, SLO y contrato de la API, 6 de noviembre de 2026; la 1.1.2 trajo la calibración de la IA). Fecha objetivo de entrega: 10 de diciembre de 2026. Estado detallado en [estado.md](estado.md).
 
-<img src="manuales/img/inicio.jpg" alt="Página de inicio de LogiCode con la presentación, los botones de ingreso y registro y el algoritmo de ejemplo" width="640">
+<img src="manuales/img/inicio.jpg" alt="Página de inicio de FraileCode con la presentación, los botones de ingreso y registro y el algoritmo de ejemplo" width="640">
 
 ## El problema
 
@@ -12,7 +12,7 @@ Los materiales, tareas y notas de Pensamiento Computacional suelen quedar repart
 
 ## La propuesta
 
-| Necesidad | Qué ofrece LogiCode |
+| Necesidad | Qué ofrece FraileCode |
 | --- | --- |
 | Contenidos dispersos | Curso con temas por herramienta (PSeInt, DFD, Scratch, Arduino o General), materiales públicos o privados y una biblioteca pública con búsqueda y filtros |
 | Entregas por varios canales | Actividades con fechas, intentos y rúbrica; entrega por texto, archivo o foto desde el computador o el celular |
@@ -156,7 +156,7 @@ Lista completa en [decisiones.md](decisiones.md).
 | Vencida sin entrega | Actividad cerrada sin entrega: vale 0,0 (se marca con `*`) |
 | Excepción de plazo | Plazo nuevo o intentos adicionales para un estudiante en una actividad; la entrega fuera del plazo original queda marcada "tarde" |
 | Reapertura | Usar una excepción de plazo después del cierre para que un estudiante pueda entregar; el 0,0 desaparece |
-| Modo piloto | Instalación con HTTPS (`docker-compose.piloto.yml`) para usar LogiCode desde los equipos y celulares del aula, con datos aparte de los de desarrollo |
+| Modo piloto | Instalación con HTTPS (`docker-compose.piloto.yml`) para usar FraileCode desde los equipos y celulares del aula, con datos aparte de los de desarrollo |
 | Datos demo | Cuentas y contenidos ficticios que carga `datos-demo/cargar-datos-demo.mjs`; contraseña pública, nunca en el piloto |
 | Bundle | Archivo `.bundle` de Git con el código y su historial; se clona con `git clone -b main <archivo>.bundle` |
 | Perfil `ia` | Perfil de Docker Compose que arranca el servicio Ollama |

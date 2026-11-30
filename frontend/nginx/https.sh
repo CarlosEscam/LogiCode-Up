@@ -10,7 +10,7 @@ dir=/etc/nginx/certificados
 if [ ! -s "$dir/logicode.crt" ] || [ ! -s "$dir/logicode.key" ]; then
   if [ ! -s "$dir/logicode-ca.crt" ] || [ ! -s "$dir/logicode-ca.key" ]; then
     echo "https.sh: creando la autoridad local de certificados en certificados/"
-    openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=LogiCode CA local" \
+    openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=FraileCode CA local" \
       -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" \
       -keyout "$dir/logicode-ca.key" -out "$dir/logicode-ca.crt" 2>/dev/null
   fi
@@ -19,7 +19,7 @@ if [ ! -s "$dir/logicode.crt" ] || [ ! -s "$dir/logicode.key" ]; then
     printf "%s%s:%s", sep, ($0 ~ /^[0-9.]+$/ ? "IP" : "DNS"), $0; sep = "," }')
   echo "https.sh: creando certificados/logicode.crt para $san"
   printf 'subjectAltName=%s\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n' "$san" > /tmp/logicode.ext
-  openssl req -newkey rsa:2048 -nodes -subj "/CN=LogiCode" -keyout "$dir/logicode.key" -out /tmp/logicode.csr 2>/dev/null
+  openssl req -newkey rsa:2048 -nodes -subj "/CN=FraileCode" -keyout "$dir/logicode.key" -out /tmp/logicode.csr 2>/dev/null
   # 397 días: el máximo que aceptan los navegadores y teléfonos para un certificado de servidor.
   openssl x509 -req -in /tmp/logicode.csr -CA "$dir/logicode-ca.crt" -CAkey "$dir/logicode-ca.key" \
     -CAcreateserial -days 397 -extfile /tmp/logicode.ext -out "$dir/logicode.crt" 2>/dev/null

@@ -146,7 +146,7 @@ export default function PseintEmulator() {
           <span>
             Línea {position[0]}, Col {position[1]}
           </span>
-          <span>PSeInt · LogiCode</span>
+          <span>PSeInt · FraileCode</span>
         </div>
       </div>
       <details>

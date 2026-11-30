@@ -1,5 +1,5 @@
 #!/bin/sh
-# Respaldos de LogiCode (RNF-09): copia diaria de PostgreSQL y de los archivos cargados, retención por días y prueba
+# Respaldos de FraileCode (RNF-09): copia diaria de PostgreSQL y de los archivos cargados, retención por días y prueba
 # de restauración después de cada copia. Corre en el servicio `backup` de docker-compose.yml (imagen postgres, que
 # trae pg_dump y pg_restore). Ver respaldos/README.md.
 #

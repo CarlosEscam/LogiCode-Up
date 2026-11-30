@@ -13,7 +13,7 @@ describe('SystemStatus', () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          application: 'LogiCode',
+          application: 'FraileCode',
           version: '0.1.0',
           environment: 'local',
           serverTime: '2026-10-18T20:00:00-05:00',

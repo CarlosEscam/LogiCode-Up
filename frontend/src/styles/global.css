@@ -2211,7 +2211,7 @@ td .console {
   color: #8a4b00;
 }
 
-/* Emulador de PSeInt con aspecto de editor: código con colores a la izquierda y consola a la derecha, con los colores de LogiCode. */
+/* Emulador de PSeInt con aspecto de editor: código con colores a la izquierda y consola a la derecha, con los colores de FraileCode. */
 .ide {
   --ide-bg: var(--color-surface);
   --ide-panel: var(--color-band);
@@ -2424,7 +2424,7 @@ td .console {
   border-top: 1px solid var(--ide-line);
 }
 
-/* Emulador de DFD con aspecto de editor de diagramas (paleta, lienzo, pseudocódigo y ejecución) y colores de LogiCode. */
+/* Emulador de DFD con aspecto de editor de diagramas (paleta, lienzo, pseudocódigo y ejecución) y colores de FraileCode. */
 .dfd-ide {
   --ide-bg: var(--color-surface);
   --ide-panel: var(--color-band);
@@ -2603,7 +2603,7 @@ td .console {
   gap: 0.4rem;
 }
 
-/* Figuras del DFD con los colores de LogiCode (mismos tonos que los pasos del emulador). */
+/* Figuras del DFD con los colores de FraileCode (mismos tonos que los pasos del emulador). */
 .dfd__shape--terminal { fill: #e7f4ec; stroke: var(--color-ok); }
 .dfd__shape--io { fill: #e6f3f5; stroke: #1f7a8c; }
 .dfd__shape--process { fill: #f4eaea; stroke: var(--color-primary); }
@@ -2663,7 +2663,7 @@ td .console {
   stroke: #fff;
 }
 
-/* Emulador de Arduino con aspecto del editor web de Arduino (usa la base .ide) y colores de LogiCode. */
+/* Emulador de Arduino con aspecto del editor web de Arduino (usa la base .ide) y colores de FraileCode. */
 .arduino-ide__actions {
   display: flex;
   align-items: center;
@@ -2815,7 +2815,7 @@ td .console {
   font-weight: 600;
 }
 
-/* Emulador de Scratch organizado como el editor de Scratch, con los colores de LogiCode y su personaje propio. */
+/* Emulador de Scratch organizado como el editor de Scratch, con los colores de FraileCode y su personaje propio. */
 .scratch-ide {
   --cat-motion: #1f7a8c;
   --cat-looks: var(--color-primary);
@@ -3161,7 +3161,7 @@ td .console {
   font: inherit;
 }
 
-/* Logi, el personaje de LogiCode en el escenario. */
+/* Logi, el personaje de FraileCode en el escenario. */
 .logi__body { fill: var(--color-primary); stroke: #7a2222; stroke-width: 2; }
 .logi__screen { fill: #f4eaea; }
 .logi__eye { fill: var(--color-text); }

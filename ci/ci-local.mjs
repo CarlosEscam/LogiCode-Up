@@ -1,4 +1,4 @@
-// CI de LogiCode en este equipo (guías 9 y 12, T-102). Corre las mismas etapas y puertas que
+// CI de FraileCode en este equipo (guías 9 y 12, T-102). Corre las mismas etapas y puertas que
 // .github/workflows/ci.yml y ci-security.yml, que solo llaman a este archivo: lo que pasa aquí es lo que pasaría en
 // GitHub. Cada etapa corre en una imagen de Docker fija, así no hace falta instalar Java, Maven, Semgrep ni Trivy.
 //

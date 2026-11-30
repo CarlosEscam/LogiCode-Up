@@ -1,4 +1,4 @@
-# LogiCode · despliegue del piloto (Etapa 10): HTTPS en Nginx, cookies seguras y documentación de la API apagada.
+# FraileCode · despliegue del piloto (Etapa 10): HTTPS en Nginx, cookies seguras y documentación de la API apagada.
 # Se suma al archivo principal (ver docs/piloto.md):
 #   docker compose -f docker-compose.yml -f docker-compose.piloto.yml up -d --build --wait
 # Con Brevo, agregar también -f docker-compose.brevo.yml; con IA, --profile ia.
@@ -6,7 +6,7 @@ services:
   backend:
     environment:
       LOGICODE_ENVIRONMENT: piloto
-      # Dirección con la que los demás equipos abren LogiCode, por ejemplo https://192.168.1.50 (va en los correos).
+      # Dirección con la que los demás equipos abren FraileCode, por ejemplo https://192.168.1.50 (va en los correos).
       LOGICODE_PUBLIC_URL: ${LOGICODE_PUBLIC_URL:?Define LOGICODE_PUBLIC_URL en .env con la dirección https del piloto}
       SESSION_COOKIE_SECURE: "true"
       # R9-02: la documentación de la API no se publica en el piloto.

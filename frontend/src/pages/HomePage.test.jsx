@@ -10,7 +10,7 @@ describe('Página de inicio (RF-23)', () => {
 
     render(<App />)
 
-    expect(await screen.findByRole('heading', { name: 'Entrar a LogiCode' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Entrar a FraileCode' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Misión' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Visión' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Qué puedes hacer' })).toBeInTheDocument()

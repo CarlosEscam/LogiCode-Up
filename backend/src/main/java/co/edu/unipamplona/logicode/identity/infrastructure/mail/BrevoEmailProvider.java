@@ -8,7 +8,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
 /**
- * Entrega correos transaccionales con la API de Brevo. Brevo solo envía: los tokens los genera y valida LogiCode.
+ * Entrega correos transaccionales con la API de Brevo. Brevo solo envía: los tokens los genera y valida FraileCode.
  * La API key y el remitente llegan como secretos de Docker.
  */
 class BrevoEmailProvider implements EmailProvider {
