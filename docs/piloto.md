@@ -140,3 +140,24 @@ Para enseñar LogiCode a alguien que no está en la misma red, mientras la publi
 5. Cierra la ventana con Ctrl+C al terminar. Mientras está abierta, cualquiera con el enlace llega a LogiCode, y esta instalación usa la configuración de desarrollo (documentación de la API visible y cookie de sesión sin `Secure`).
 
 Probado el 1 de noviembre de 2026 en el equipo de Carlos: LogiCode abre desde la dirección de ngrok.
+
+## 9. Dominio propio con Cloudflare Tunnel
+
+Para tener una dirección fija y propia (en el equipo de Carlos, `https://frailecode.com`) sin pagar ngrok, LogiCode sigue corriendo en el PC y un túnel gratuito de [Cloudflare](https://www.cloudflare.com) la conecta con el dominio. No hace falta abrir puertos en el router ni instalar nada en Windows fuera de Docker.
+
+1. Compra el dominio en cualquier registrador. Solo el dominio: el alojamiento compartido no sirve, porque LogiCode necesita Docker.
+2. Crea una cuenta gratis en Cloudflare y agrega el dominio con el plan **Free**. En el registrador cambia los nameservers por los dos que indica Cloudflare y espera a que la zona quede **Activa**. Si Cloudflare copió registros `A` del registrador que apuntan a su página de estacionamiento, bórralos.
+3. En **Zero Trust → Networks → Tunnels** crea un túnel tipo **Cloudflared** (por ejemplo `logicode`) y elige **Docker**. Copia el token con el botón de copiar y pégalo tú mismo en `secrets\cloudflare_tunnel_token.txt`. El token es secreto: no lo escribas en el chat, en `.env` ni en el repositorio.
+4. Arranca el túnel en Docker desde la carpeta de LogiCode. Queda corriendo y vuelve a arrancar solo cuando Docker abre:
+
+   ```
+   docker run -d --name logicode-tunel --restart unless-stopped -v "%CD%\secrets\cloudflare_tunnel_token.txt:/etc/cloudflared/token:ro" cloudflare/cloudflared:latest tunnel --no-autoupdate run --token-file /etc/cloudflared/token
+   ```
+
+   En PowerShell cambia `%CD%` por `${PWD}`. Cuando el panel muestre el túnel como **Healthy**, sigue.
+5. En el túnel agrega la ruta pública (**Published application**): dominio `frailecode.com` (sin subdominio), servicio `HTTP` y URL `host.docker.internal:3000`. Cloudflare crea solo el registro `CNAME` del dominio.
+6. En `.env` pon `LOGICODE_PUBLIC_URL=https://<tu-dominio>` y `SESSION_COOKIE_SECURE=true`, y corre `docker compose up -d --wait`, para que la cookie de sesión viaje solo por HTTPS y los enlaces de los correos lleven el dominio.
+
+Límites: la página solo abre mientras el PC está prendido y Docker corriendo, y el plan Free de Cloudflare no deja subir archivos de más de 100 MB por el dominio (dentro de la red local, por `http://localhost:3000`, el límite sigue siendo el de nginx). Para apagar el túnel: `docker stop logicode-tunel`; para quitarlo: `docker rm -f logicode-tunel`.
+
+Probado el 29 de noviembre de 2026 en el equipo de Carlos: `https://frailecode.com` abre LogiCode a través del túnel.
