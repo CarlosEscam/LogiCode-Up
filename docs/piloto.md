@@ -160,4 +160,4 @@ Para tener una dirección fija y propia (en el equipo de Carlos, `https://fraile
 
 Límites: la página solo abre mientras el PC está prendido y Docker corriendo, y el plan Free de Cloudflare no deja subir archivos de más de 100 MB por el dominio (dentro de la red local, por `http://localhost:3000`, el límite sigue siendo el de nginx). Para apagar el túnel: `docker stop logicode-tunel`; para quitarlo: `docker rm -f logicode-tunel`.
 
-Probado el 29 de noviembre de 2026 en el equipo de Carlos: `https://frailecode.com` abre LogiCode a través del túnel.
+Probado el 29 de noviembre de 2026 en el equipo de Carlos: `https://frailecode.com` abre LogiCode a través del túnel, se inicia sesión como docente y llegan las cabeceras de seguridad de nginx (incluida HSTS).
