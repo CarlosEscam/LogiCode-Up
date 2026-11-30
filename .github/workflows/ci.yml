@@ -1,4 +1,4 @@
-# CI de LogiCode (guía 9, T-102). Cada job llama a ci/ci-local.mjs, el mismo script que se corre en el PC del
+# CI de FraileCode (guía 9, T-102). Cada job llama a ci/ci-local.mjs, el mismo script que se corre en el PC del
 # proyecto con `node ci/ci-local.mjs`; así la CI de GitHub y la local hacen exactamente lo mismo, con las mismas
 # imágenes de Docker. Por decisión de Carlos (6 de noviembre de 2026) el repositorio no se sube a GitHub: este archivo
 # queda listo por si algún día se sube, y hoy se ejecuta la versión local (ci/README.md).

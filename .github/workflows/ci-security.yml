@@ -1,4 +1,4 @@
-# Seguridad de LogiCode (guía 12, T-103): SAST con Semgrep y SCA, secretos y configuración con Trivy, sobre el código
+# Seguridad de FraileCode (guía 12, T-103): SAST con Semgrep y SCA, secretos y configuración con Trivy, sobre el código
 # y sobre las imágenes de Docker. Llama a ci/ci-local.mjs como ci.yml; localmente: `node ci/ci-local.mjs seguridad`.
 #
 # Puertas: Semgrep sin hallazgos de severidad ERROR; Trivy sin HIGH ni CRITICAL salvo los justificados, con fecha de

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Intérprete de PSeInt de LogiCode (RF-16, RNF-05). Lee el programa una vez y lo ejecuta con las entradas dadas
+ * Intérprete de PSeInt de FraileCode (RF-16, RNF-05). Lee el programa una vez y lo ejecuta con las entradas dadas
  * (una por línea, en el orden de los «Leer»), dentro de los límites indicados.
  */
 public final class Pseint {

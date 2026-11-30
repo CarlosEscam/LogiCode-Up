@@ -1,6 +1,6 @@
 # Piloto y entrega (Etapa 10)
 
-El piloto es LogiCode instalado con Docker Compose en un PC del equipo (el **equipo servidor**, por ejemplo el portátil Ryzen 7 5700U de la presentación) y usado por el docente y su grupo desde los computadores y celulares conectados a la misma red, por HTTPS. Entrega objetivo: 10 de diciembre de 2026.
+El piloto es FraileCode instalado con Docker Compose en un PC del equipo (el **equipo servidor**, por ejemplo el portátil Ryzen 7 5700U de la presentación) y usado por el docente y su grupo desde los computadores y celulares conectados a la misma red, por HTTPS. Entrega objetivo: 10 de diciembre de 2026.
 
 La publicación en línea sigue en observación: el proveedor de alojamiento y de almacenamiento de objetos se decide antes de publicar (especificación, Etapa 10). Todo despliegue futuro será también con Docker, con estos mismos archivos.
 
@@ -40,7 +40,7 @@ Lo demás es igual: mismas imágenes, migraciones, respaldos diarios con prueba 
 4. Abre los puertos 80 y 443 en el firewall de Windows (PowerShell como administrador, una vez):
 
    ```powershell
-   New-NetFirewallRule -DisplayName "LogiCode piloto" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow -Profile Private
+   New-NetFirewallRule -DisplayName "FraileCode piloto" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow -Profile Private
    ```
 
    La red del aula debe estar marcada como "Privada" en Windows. Si otro programa usa el puerto 80 o 443 (IIS, Skype antiguo, otro proyecto), detenlo durante el piloto.
@@ -120,12 +120,12 @@ Decisión: ☐ Piloto aceptado ☐ Aceptado con observaciones ☐ No aceptado
 | Rol | Nombre | Firma | Fecha |
 | --- | --- | --- | --- |
 | Docente | | | |
-| Equipo LogiCode | | | |
-| Equipo LogiCode | | | |
+| Equipo FraileCode | | | |
+| Equipo FraileCode | | | |
 
-## 8. Mostrar LogiCode fuera de la red (demostraciones)
+## 8. Mostrar FraileCode fuera de la red (demostraciones)
 
-Para enseñar LogiCode a alguien que no está en la misma red, mientras la publicación en línea (P-09) sigue en observación, se usa un túnel gratuito de [ngrok](https://ngrok.com). No es el piloto: es una instalación normal (sin `docker-compose.piloto.yml`) que se abre a internet solo mientras dura la demostración.
+Para enseñar FraileCode a alguien que no está en la misma red, mientras la publicación en línea (P-09) sigue en observación, se usa un túnel gratuito de [ngrok](https://ngrok.com). No es el piloto: es una instalación normal (sin `docker-compose.piloto.yml`) que se abre a internet solo mientras dura la demostración.
 
 1. Crea una cuenta gratis en ngrok. En el panel copia el **Authtoken** y, en **Domains**, el dominio fijo gratuito que te asigna (algo como `nombre-asignado.ngrok-free.dev`). El token es secreto: no lo escribas en el repositorio ni en `.env`.
 2. En `.env` pon `LOGICODE_PUBLIC_URL=https://<tu-dominio-de-ngrok>` y `SESSION_COOKIE_SECURE=true` (la cookie de sesión solo viaja por HTTPS; en el mismo PC `http://localhost:3000` sigue funcionando porque los navegadores tratan `localhost` como seguro) y corre `docker compose up -d --wait`, para que los enlaces de los correos lleven esa dirección. Se hace una sola vez porque el dominio no cambia.
@@ -135,8 +135,29 @@ Para enseñar LogiCode a alguien que no está en la misma red, mientras la publi
    docker run -it --rm -e NGROK_AUTHTOKEN=<tu-token> ngrok/ngrok:latest http --url=<tu-dominio-de-ngrok> host.docker.internal:3000
    ```
 
-   `host.docker.internal:3000` es LogiCode visto desde Docker (puerto `FRONTEND_PORT`); en el navegador se entra por la dirección de ngrok o por `http://localhost:3000`.
+   `host.docker.internal:3000` es FraileCode visto desde Docker (puerto `FRONTEND_PORT`); en el navegador se entra por la dirección de ngrok o por `http://localhost:3000`.
 4. La primera vez que alguien abre el enlace, ngrok muestra un aviso; se toca **Visit Site**. Al abrir la página sin sesión, `GET /api/v1/me` responde `401` y la página muestra al visitante: es lo esperado.
-5. Cierra la ventana con Ctrl+C al terminar. Mientras está abierta, cualquiera con el enlace llega a LogiCode, y esta instalación usa la configuración de desarrollo (documentación de la API visible y cookie de sesión sin `Secure`).
+5. Cierra la ventana con Ctrl+C al terminar. Mientras está abierta, cualquiera con el enlace llega a FraileCode, y esta instalación usa la configuración de desarrollo (documentación de la API visible y cookie de sesión sin `Secure`).
 
-Probado el 1 de noviembre de 2026 en el equipo de Carlos: LogiCode abre desde la dirección de ngrok.
+Probado el 1 de noviembre de 2026 en el equipo de Carlos: FraileCode abre desde la dirección de ngrok.
+
+## 9. Dominio propio con Cloudflare Tunnel
+
+Para tener una dirección fija y propia (en el equipo de Carlos, `https://frailecode.com`) sin pagar ngrok, FraileCode sigue corriendo en el PC y un túnel gratuito de [Cloudflare](https://www.cloudflare.com) la conecta con el dominio. No hace falta abrir puertos en el router ni instalar nada en Windows fuera de Docker.
+
+1. Compra el dominio en cualquier registrador. Solo el dominio: el alojamiento compartido no sirve, porque FraileCode necesita Docker.
+2. Crea una cuenta gratis en Cloudflare y agrega el dominio con el plan **Free**. En el registrador cambia los nameservers por los dos que indica Cloudflare y espera a que la zona quede **Activa**. Si Cloudflare copió registros `A` del registrador que apuntan a su página de estacionamiento, bórralos.
+3. En **Zero Trust → Networks → Tunnels** crea un túnel tipo **Cloudflared** (por ejemplo `logicode`) y elige **Docker**. Copia el token con el botón de copiar y pégalo tú mismo en `secrets\cloudflare_tunnel_token.txt`. El token es secreto: no lo escribas en el chat, en `.env` ni en el repositorio.
+4. Arranca el túnel en Docker desde la carpeta de FraileCode. Queda corriendo y vuelve a arrancar solo cuando Docker abre:
+
+   ```
+   docker run -d --name logicode-tunel --restart unless-stopped -v "%CD%\secrets\cloudflare_tunnel_token.txt:/etc/cloudflared/token:ro" cloudflare/cloudflared:latest tunnel --no-autoupdate run --token-file /etc/cloudflared/token
+   ```
+
+   En PowerShell cambia `%CD%` por `${PWD}`. Cuando el panel muestre el túnel como **Healthy**, sigue.
+5. En el túnel agrega la ruta pública (**Published application**): dominio `frailecode.com` (sin subdominio), servicio `HTTP` y URL `host.docker.internal:3000`. Cloudflare crea solo el registro `CNAME` del dominio.
+6. En `.env` pon `LOGICODE_PUBLIC_URL=https://<tu-dominio>` y `SESSION_COOKIE_SECURE=true`, y corre `docker compose up -d --wait`, para que la cookie de sesión viaje solo por HTTPS y los enlaces de los correos lleven el dominio.
+
+Límites: la página solo abre mientras el PC está prendido y Docker corriendo, y el plan Free de Cloudflare no deja subir archivos de más de 100 MB por el dominio (dentro de la red local, por `http://localhost:3000`, el límite sigue siendo el de nginx). Para apagar el túnel: `docker stop logicode-tunel`; para quitarlo: `docker rm -f logicode-tunel`.
+
+Probado el 29 de noviembre de 2026 en el equipo de Carlos: `https://frailecode.com` abre FraileCode a través del túnel, se inicia sesión como docente y llegan las cabeceras de seguridad de nginx (incluida HSTS).

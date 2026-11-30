@@ -207,7 +207,7 @@ describe('Placas por USB', () => {
       delete navigator.serial
     }
     render(<UsbBoards />)
-    expect(screen.getByText(/abre LogiCode en Chrome o Edge/)).toBeInTheDocument()
+    expect(screen.getByText(/abre FraileCode en Chrome o Edge/)).toBeInTheDocument()
   })
 })
 

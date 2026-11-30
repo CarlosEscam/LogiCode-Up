@@ -1,4 +1,4 @@
-# Imagen del frontend LogiCode: compila React con Vite y lo sirve con Nginx,
+# Imagen del frontend FraileCode: compila React con Vite y lo sirve con Nginx,
 # que además reenvía /api al backend (mismo origen, sin CORS).
 FROM node:22-alpine AS build
 WORKDIR /app

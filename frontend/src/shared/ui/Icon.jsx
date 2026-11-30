@@ -20,7 +20,7 @@ export function Icon({ name }) {
   )
 }
 
-// Logo de LogiCode: los signos de código dentro de un círculo.
+// Logo de FraileCode: los signos de código dentro de un círculo.
 export function Logo() {
   return (
     <svg className="topbar__logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">

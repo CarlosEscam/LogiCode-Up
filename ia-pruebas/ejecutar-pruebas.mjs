@@ -1,4 +1,4 @@
-// Pruebas de aceptación de la calificación con IA (Etapa 6). Ejecuta cada muestra por el flujo real de LogiCode
+// Pruebas de aceptación de la calificación con IA (Etapa 6). Ejecuta cada muestra por el flujo real de FraileCode
 // (actividad, rúbrica, entrega de un estudiante, cola, Ollama + Qwen2.5-VL) y registra lo que pide la especificación:
 // lectura de símbolos, coincidencia con la nota docente, confianza, legibilidad, latencia y RAM máxima de Ollama.
 // No inventa nada: si una muestra no termina, queda registrada como tal. Ver ia-pruebas/README.md.
@@ -336,7 +336,7 @@ async function main() {
   const course = await ensureCourse(teacher)
 
   const container = compose('ps', '-q', 'ollama')
-  console.log(`LogiCode · pruebas de aceptación de IA → ${BASE} (${spec.muestras.length} muestras)`)
+  console.log(`FraileCode · pruebas de aceptación de IA → ${BASE} (${spec.muestras.length} muestras)`)
   if (!container) console.log('No se encontró el contenedor ollama de este proyecto: no se medirá la RAM.')
   // Una entrega de calentamiento no se mide: la primera carga del modelo en memoria tarda más.
   let model = process.env.IA_MODELO

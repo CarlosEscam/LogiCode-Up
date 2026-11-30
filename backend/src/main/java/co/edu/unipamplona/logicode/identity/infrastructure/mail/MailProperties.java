@@ -17,6 +17,6 @@ record MailProperties(String provider, String outboxDir, String brevoBaseUrl, St
         provider = provider == null || provider.isBlank() ? "outbox" : provider.trim().toLowerCase();
         outboxDir = outboxDir == null || outboxDir.isBlank() ? "mail-outbox" : outboxDir;
         brevoBaseUrl = brevoBaseUrl == null || brevoBaseUrl.isBlank() ? "https://api.brevo.com" : brevoBaseUrl;
-        senderName = senderName == null || senderName.isBlank() ? "LogiCode" : senderName;
+        senderName = senderName == null || senderName.isBlank() ? "FraileCode" : senderName;
     }
 }

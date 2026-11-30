@@ -1,4 +1,4 @@
-# CI, seguridad y despliegue de LogiCode
+# CI, seguridad y despliegue de FraileCode
 
 Todo corre en el equipo del proyecto, sin subir el código a GitHub (decisión de Carlos del 6 de noviembre de 2026). Los workflows de [.github/workflows](../.github/workflows) quedan listos y solo llaman a estos scripts, así que si algún día se suben hacen exactamente lo mismo.
 
@@ -26,7 +26,7 @@ Si las imágenes `logicode-backend` y `logicode-frontend` no existen, la etapa `
 
 - Cobertura: medida el 6 de noviembre de 2026 en 88,6 % de líneas y 71,2 % de ramas. La puerta queda unos 3 puntos abajo: un cambio grande sin pruebas la rompe, uno normal no.
 - Semgrep: hoy hay 12 hallazgos, ninguno ERROR (9 INFO, 3 WARNING). Los 3 WARNING (`no-replaceall`) son falsos positivos: `replaceAll` con un texto reemplaza todas las apariciones. Están explicados en [docs/calidad.md](../docs/calidad.md).
-- Trivy: HIGH y CRITICAL bloquean. Cada excepción tiene motivo y fecha de vencimiento. `backend/pom.xml` no se escanea: Trivy lo lee sin el BOM de Spring Boot y marcó cuatro CVE de versiones que LogiCode no usa (log4j y jackson); las dependencias Java reales se escanean en el jar dentro de la imagen.
+- Trivy: HIGH y CRITICAL bloquean. Cada excepción tiene motivo y fecha de vencimiento. `backend/pom.xml` no se escanea: Trivy lo lee sin el BOM de Spring Boot y marcó cuatro CVE de versiones que FraileCode no usa (log4j y jackson); las dependencias Java reales se escanean en el jar dentro de la imagen.
 
 ### Resultados del 6 de noviembre de 2026 (copia de ensayo en la nube)
 

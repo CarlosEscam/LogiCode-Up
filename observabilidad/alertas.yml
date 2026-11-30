@@ -1,4 +1,4 @@
-# SLI y SLO de LogiCode (guía 14, T-100). SLI: proporción de solicitudes de usuarios (todo menos /actuator) que
+# SLI y SLO de FraileCode (guía 14, T-100). SLI: proporción de solicitudes de usuarios (todo menos /actuator) que
 # responden sin error 5xx y en menos de 1 s. No se filtra por /api/v1: con la base caída los 500 salen del filtro de
 # sesión antes de conocer la ruta y Micrometer los marca uri="UNKNOWN" (simulacro del 6 de noviembre). SLO: 99 % en 30 días (presupuesto de error: 1 %, unas 7,2 h al mes). Se evalúan con
 # `promtool test rules observabilidad/alertas-test.yml` (ver docs/observabilidad.md).
@@ -27,7 +27,7 @@ groups:
         labels:
           severidad: critica
         annotations:
-          resumen: "LogiCode gasta el presupuesto de error 14 veces más rápido de lo permitido"
+          resumen: "FraileCode gasta el presupuesto de error 14 veces más rápido de lo permitido"
           runbook: "docs/runbooks/Runbook_backend.md"
       # Simulacro de la guía 14 (6 de noviembre): con la base detenida cada solicitud espera la conexión y termina
       # en 500, pero llegan tan pocas que el SLI casi no se mueve. Esta alerta mira el síntoma directo.

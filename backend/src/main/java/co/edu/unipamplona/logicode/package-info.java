@@ -1,5 +1,5 @@
 /**
- * LogiCode: monolito modular.
+ * FraileCode: monolito modular.
  *
  * <p>Cada módulo funcional es un paquete hijo directo de este paquete y se divide en cuatro capas:
  * <ul>

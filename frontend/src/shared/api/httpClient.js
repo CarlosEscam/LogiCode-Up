@@ -1,4 +1,4 @@
-// Cliente HTTP mínimo para la API REST de LogiCode.
+// Cliente HTTP mínimo para la API REST de FraileCode.
 // Todas las rutas son relativas al prefijo versionado; la interfaz nunca decide permisos ni notas.
 // La sesión viaja en una cookie HttpOnly; las peticiones que cambian datos llevan el token CSRF
 // que el backend deja en la cookie XSRF-TOKEN (patrón SPA de Spring Security).

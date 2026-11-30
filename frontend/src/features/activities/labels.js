@@ -58,7 +58,7 @@ export const REVIEW_REASON_HELP = {
   LOW_CONFIDENCE: 'La IA propuso una nota, pero su confianza quedó por debajo del 80 %. Revísala y confírmala o ajústala.',
   AI_FAILED: 'La IA no pudo procesar la entrega después de varios intentos. No se asignó nota; puedes reintentar o calificar tú.',
   CODE_ERROR:
-    'El programa tiene un error de sintaxis o usa algo que el intérprete de LogiCode aún no ejecuta, así que no se corrieron los casos de prueba. Revísalo y pon la nota.',
+    'El programa tiene un error de sintaxis o usa algo que el intérprete de FraileCode aún no ejecuta, así que no se corrieron los casos de prueba. Revísalo y pon la nota.',
   CALIBRATION:
     'El curso está en calibración: la IA propuso una nota con confianza de 80 % o más, pero no la publica sola hasta que compares suficientes propuestas con tu nota. Confírmala si estás de acuerdo o pon la tuya.',
 }

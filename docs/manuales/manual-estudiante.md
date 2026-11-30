@@ -1,12 +1,12 @@
-# Manual del estudiante · LogiCode
+# Manual del estudiante · FraileCode
 
-LogiCode es la plataforma del curso de Pensamiento Computacional. Ahí encuentras los temas y materiales, entregas tus actividades, presentas quizzes, practicas con juegos y PSeInt, preguntas en el foro y ves tus notas. Funciona en el computador y en el celular.
+FraileCode es la plataforma del curso de Pensamiento Computacional. Ahí encuentras los temas y materiales, entregas tus actividades, presentas quizzes, practicas con juegos y PSeInt, preguntas en el foro y ves tus notas. Funciona en el computador y en el celular.
 
 ## 1. Entrar por primera vez
 
-Tu docente te da la dirección de LogiCode (por ejemplo `https://192.168.1.50`) y habilita tu cédula en el curso. Sin ese paso no te puedes registrar.
+Tu docente te da la dirección de FraileCode (por ejemplo `https://192.168.1.50`) y habilita tu cédula en el curso. Sin ese paso no te puedes registrar.
 
-**Si el navegador muestra "La conexión no es privada"**: durante el piloto, LogiCode usa un certificado propio del equipo de la Universidad. Si tu docente te dio el archivo `logicode-ca.crt`, instálalo como te indique; si no, pulsa "Configuración avanzada" y "Continuar". Hazlo solo con la dirección que te dio tu docente.
+**Si el navegador muestra "La conexión no es privada"**: durante el piloto, FraileCode usa un certificado propio del equipo de la Universidad. Si tu docente te dio el archivo `logicode-ca.crt`, instálalo como te indique; si no, pulsa "Configuración avanzada" y "Continuar". Hazlo solo con la dirección que te dio tu docente.
 
 <img src="img/estudiante-registro.jpg" alt="Formulario de registro de estudiante en el celular" width="300">
 
@@ -69,7 +69,7 @@ Cuando la IA está activa, califica las fotos y archivos con la rúbrica y publi
 
 ## 5. Talleres de PSeInt con casos de prueba
 
-Algunos talleres se califican solos: LogiCode ejecuta tu programa con varias entradas y revisa lo que muestra. La nota es la parte de casos que tu programa resuelve (por ejemplo, 2 de 3 casos = 3,3).
+Algunos talleres se califican solos: FraileCode ejecuta tu programa con varias entradas y revisa lo que muestra. La nota es la parte de casos que tu programa resuelve (por ejemplo, 2 de 3 casos = 3,3).
 
 1. Escribe tu programa en **Respuesta (tu programa en PSeInt)** o adjunta tu archivo `.psc`.
 2. Antes de enviar, pruébalo: escribe entradas en **Entradas para probar** (una por línea) y pulsa **Ejecutar**.
@@ -85,7 +85,7 @@ En el menú, **Emulador** abre el mismo editor para practicar cuando quieras, co
 - **Arduino**: escribe el código. Los números de línea te ayudan a encontrar el error, que queda marcado en rojo.
 - **DFD**: arrastra una figura de la paleta (Leer, Escribir, asignación, decisión y ciclos) hasta un **+** del diagrama, o elígela y haz clic en el **+**. Haz clic en una figura para escribir lo que hace, moverla o quitarla. A la derecha ves el mismo programa en PSeInt. Al ejecutar (▶ Ejecutar o F5), cada Leer te pide el dato en la consola.
 - **Scratch**: como en Scratch, elige una categoría, arrastra los bloques al programa (o haz clic en ellos) y pulsa la bandera **▶**. Logi, el personaje, se mueve en el escenario y dice lo que escribe tu programa; si pregunta algo, respondes en la consola.
-- **Arduino**: como en el editor de Arduino, **✓ Verificar** solo compila y **→ Ejecutar** corre el programa en una placa virtual (a la derecha) con LED, botones y potenciómetros. Abajo, **Salida** dice si compila y **Monitor Serie** muestra lo que escribe la placa. **■ Detener** lo para. Con **🔌 Detectar placa USB** (en Chrome o Edge) LogiCode reconoce tu Arduino conectado al computador; el navegador te pide permiso la primera vez.
+- **Arduino**: como en el editor de Arduino, **✓ Verificar** solo compila y **→ Ejecutar** corre el programa en una placa virtual (a la derecha) con LED, botones y potenciómetros. Abajo, **Salida** dice si compila y **Monitor Serie** muestra lo que escribe la placa. **■ Detener** lo para. Con **🔌 Detectar placa USB** (en Chrome o Edge) FraileCode reconoce tu Arduino conectado al computador; el navegador te pide permiso la primera vez.
 
 Al ejecutar verás primero **✓ Compila** o **✗ No compila**, y luego si corrió sin errores. Lo que escribes se guarda en este navegador; con **Guardar en mi equipo** descargas el archivo y con **Abrir archivo…** lo vuelves a cargar.
 
@@ -159,5 +159,5 @@ En el juego de bloques puedes cambiar el **Personaje del robot** debajo del tabl
 | "Cédula o contraseña incorrectas" varias veces | Tras 5 intentos fallidos la cuenta se bloquea 15 minutos. Espera o recupera la contraseña |
 | No llega el correo | Revisa spam. Reenvíalo desde Mi cuenta o vuelve a pedir el enlace |
 | No puedo subir un archivo | Revisa el formato que pide la actividad y el tamaño (500 MB, videos 1 GB) |
-| La página dice que no hay conexión con el servidor | El equipo de LogiCode puede estar apagado: avísale a tu docente |
+| La página dice que no hay conexión con el servidor | El equipo de FraileCode puede estar apagado: avísale a tu docente |
 | Algo se ve mal o da error | Avísale a tu docente con una captura de pantalla y la hora |
