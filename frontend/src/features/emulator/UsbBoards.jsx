@@ -72,7 +72,7 @@ export default function UsbBoards() {
           </span>
         </>
       ) : (
-        <span className="page__note">Para detectar placas por USB abre FraileCode en Chrome o Edge en un computador.</span>
+        <span className="page__note">Para detectar placas por USB abre LogiCode en Chrome o Edge en un computador.</span>
       )}
       {message && <span className="field__error">{message}</span>}
     </div>

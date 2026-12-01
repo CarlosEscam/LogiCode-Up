@@ -1,4 +1,4 @@
-# FraileCode · envío real de correos con Brevo.
+# LogiCode · envío real de correos con Brevo.
 # Uso: docker compose -f docker-compose.yml -f docker-compose.brevo.yml up --build
 #
 # Antes, crea secrets/brevo_api_key.txt con la API key de Brevo (una sola línea; la carpeta secrets/ está fuera
@@ -10,7 +10,7 @@ services:
     environment:
       LOGICODE_MAIL_PROVIDER: brevo
       BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-logicode.notificaciones@gmail.com}
-      BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-FraileCode}
+      BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-LogiCode}
     secrets:
       - brevo_api_key
 

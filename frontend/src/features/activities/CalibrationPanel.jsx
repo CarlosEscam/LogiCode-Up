@@ -4,7 +4,7 @@ import { FormStatus } from '../../shared/ui/forms.jsx'
 import { useSubmit } from '../../shared/ui/useSubmit.js'
 import { formatDateTime } from './labels.js'
 
-// Calibración de la IA del curso (T-90), opcional: mientras está abierta, la IA propone y el docente confirma; FraileCode
+// Calibración de la IA del curso (T-90), opcional: mientras está abierta, la IA propone y el docente confirma; LogiCode
 // muestra cuánto coinciden para decidir cuándo dejar que la IA publique sola con la regla del 80 %.
 export default function CalibrationPanel({ courseId }) {
   const status = useQuery(`/courses/${courseId}/ai-calibration`)

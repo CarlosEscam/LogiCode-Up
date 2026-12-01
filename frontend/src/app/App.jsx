@@ -92,7 +92,7 @@ function Layout() {
       <header className="topbar">
         <Link to="/" className="topbar__brand">
           <Logo />
-          FraileCode<span className="topbar__cursor" aria-hidden="true">_</span>
+          LogiCode<span className="topbar__cursor" aria-hidden="true">_</span>
         </Link>
         <nav aria-label="Principal" className="topbar__nav">
           <NavLink to="/" icon="inicio" current={path === '/'}>

@@ -23,7 +23,7 @@ tests:
           - exp_labels:
               severidad: critica
             exp_annotations:
-              resumen: "FraileCode gasta el presupuesto de error 14 veces más rápido de lo permitido"
+              resumen: "LogiCode gasta el presupuesto de error 14 veces más rápido de lo permitido"
               runbook: "docs/runbooks/Runbook_backend.md"
       - eval_time: 65m
         alertname: LogiCodeBackendCaido

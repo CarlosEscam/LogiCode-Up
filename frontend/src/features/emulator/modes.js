@@ -34,7 +34,7 @@ export const MODES = {
     key: 'scratch',
     title: 'proyecto',
     defaultName: 'mi-proyecto',
-    // Categorías como en Scratch, con los colores de FraileCode (clase step--<kind>).
+    // Categorías como en Scratch, con los colores de LogiCode (clase step--<kind>).
     categories: [
       { key: 'motion', label: 'Movimiento', types: ['mover', 'girarDerecha', 'girarIzquierda', 'irA'] },
       { key: 'looks', label: 'Apariencia', types: ['escribir'] },

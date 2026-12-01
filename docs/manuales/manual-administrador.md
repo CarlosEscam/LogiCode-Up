@@ -1,6 +1,6 @@
-# Manual del administrador · FraileCode
+# Manual del administrador · LogiCode
 
-Para quien tiene una cuenta **Administrador** en FraileCode: aprueba docentes, gestiona cuentas, habilita estudiantes, revisa la auditoría, cuida la biblioteca y el foro, y vigila los respaldos. La instalación y el equipo servidor están en el [manual técnico](manual-tecnico.md) y en [instalación](../instalacion.md).
+Para quien tiene una cuenta **Administrador** en LogiCode: aprueba docentes, gestiona cuentas, habilita estudiantes, revisa la auditoría, cuida la biblioteca y el foro, y vigila los respaldos. La instalación y el equipo servidor están en el [manual técnico](manual-tecnico.md) y en [instalación](../instalacion.md).
 
 ## 1. Dos tipos de cuenta Administrador
 

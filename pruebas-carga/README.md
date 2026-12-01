@@ -11,7 +11,7 @@
 
 ## Cómo correrla
 
-Con FraileCode corriendo en el equipo y los datos de demostración cargados ([datos-demo/README.md](../datos-demo/README.md)). k6 no se instala: corre en Docker.
+Con LogiCode corriendo en el equipo y los datos de demostración cargados ([datos-demo/README.md](../datos-demo/README.md)). k6 no se instala: corre en Docker.
 
 PowerShell (Windows):
 

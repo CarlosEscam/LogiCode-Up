@@ -1,6 +1,6 @@
 # Observabilidad, SLO e incidentes
 
-Cómo FraileCode cuenta lo que le pasa mientras corre: logs, métricas, trazas, el panel, el objetivo de confiabilidad (SLO), las alertas y qué hacer cuando suenan. Corresponde a las guías 13 y 14 de Ingeniería de Software II (T-99, T-100) y a la versión 1.2.0.
+Cómo LogiCode cuenta lo que le pasa mientras corre: logs, métricas, trazas, el panel, el objetivo de confiabilidad (SLO), las alertas y qué hacer cuando suenan. Corresponde a las guías 13 y 14 de Ingeniería de Software II (T-99, T-100) y a la versión 1.2.0.
 
 ## Qué hay
 
@@ -9,7 +9,7 @@ Cómo FraileCode cuenta lo que le pasa mientras corre: logs, métricas, trazas, 
 | Logs | Una línea JSON (formato ECS) por evento, con `traceId`, `spanId` y `requestId`. La línea de cada solicitud cambia la cédula de la ruta por `{cedula}` (T-97) | `docker compose logs backend` | Implementado desde la Etapa 9; correlación con trazas y limpieza de cédulas en 1.2.0 |
 | Métricas | Micrometer en formato Prometheus: solicitudes por ruta y estado con histograma de latencia, el tramo `logicode.activities.list`, conexiones a PostgreSQL, memoria de Java | `http://localhost:9090` (Prometheus) y el panel de Grafana | Implementado (1.2.0) |
 | Trazas | OpenTelemetry (Micrometer Tracing): árbol de cada solicitud con los filtros de seguridad y el tramo del caso de uso, etiquetado con el **rol**, nunca con la cédula ni el nombre | `http://localhost:16686` (Jaeger) | Implementado (1.2.0); apagado por defecto |
-| Panel | "FraileCode · API" en Grafana: solicitudes por segundo, p95 del endpoint crítico, % de 5xx, SLI, p95 del tramo por rol y conexiones a la base, con umbrales en rojo | `http://localhost:3001` | Implementado (1.2.0) |
+| Panel | "LogiCode · API" en Grafana: solicitudes por segundo, p95 del endpoint crítico, % de 5xx, SLI, p95 del tramo por rol y conexiones a la base, con umbrales en rojo | `http://localhost:3001` | Implementado (1.2.0) |
 | Alertas | `LogiCodePresupuestoQuemaRapida`, `LogiCodeBaseNoResponde`, `LogiCodeBackendCaido` en Prometheus | `http://localhost:9090/alerts` | Implementado; **pendiente** que avisen solas a una persona |
 
 El endpoint instrumentado a mano es el crítico de la prueba de carga: `GET /api/v1/courses/{courseId}/activities` en [ActivityController.java](../backend/src/main/java/co/edu/unipamplona/logicode/activities/api/ActivityController.java). El resto de rutas queda medido por la instrumentación automática de Spring.
@@ -55,7 +55,7 @@ Verificado el 6 de noviembre: se inscribió y se borró la cédula ficticia `109
 | --- | --- | --- |
 | Proporción de solicitudes de usuarios (todo menos `/actuator`) que responden sin error 5xx y en menos de 1 s | 99 % en 30 días | 1 % = 7,2 horas al mes |
 
-Por qué 99 % y no más: FraileCode corre en un solo equipo (el PC del piloto), sin réplica ni persona de guardia de noche. 99,9 % serían 43 minutos al mes: un solo corte de luz o una actualización mal hecha lo gastan. Lo que de verdad importa son las horas de cierre de una actividad; para eso el docente tiene las excepciones de plazo (RN-05).
+Por qué 99 % y no más: LogiCode corre en un solo equipo (el PC del piloto), sin réplica ni persona de guardia de noche. 99,9 % serían 43 minutos al mes: un solo corte de luz o una actualización mal hecha lo gastan. Lo que de verdad importa son las horas de cierre de una actividad; para eso el docente tiene las excepciones de plazo (RN-05).
 
 Sin solicitudes de usuarios (de noche) el SLI no tiene dato en vez de valer 0 %: si valiera 0, la alerta de quema rápida se dispararía sola tras una hora sin tráfico (D12-06, probado en `alertas-test.yml`). En el panel esos tramos se ven vacíos.
 

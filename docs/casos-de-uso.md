@@ -33,7 +33,7 @@ flowchart LR
     M[[Servicio de correo]]
     R[[Servicio de respaldos]]
 
-    subgraph FraileCode
+    subgraph LogiCode
         CU01(CU-01 Registrarse como estudiante)
         CU02(CU-02 Solicitar cuenta docente)
         CU03(CU-03 Iniciar y cerrar sesión)
@@ -278,7 +278,7 @@ Los casos de uso de cuentas (CU-03, CU-04, CU-07) aplican a todos los actores co
 - **Flujo principal:**
   1. La nota queda en "Calificando con IA" y se crea un trabajo en la cola.
   2. El worker toma el trabajo y envía al modelo el nombre del estudiante, el enunciado, la respuesta esperada, los criterios y el contenido; nunca cédula, correo ni nombres de archivo.
-  3. El modelo devuelve lectura, legibilidad, confianza y puntos por criterio; FraileCode calcula la nota con la rúbrica.
+  3. El modelo devuelve lectura, legibilidad, confianza y puntos por criterio; LogiCode calcula la nota con la rúbrica.
   4. Si la entrega es legible y la confianza es de 80 % o más, publica la nota y la retroalimentación (fuente IA).
 - **Alternativos:**
   - Ilegible o confianza menor a 80 % → Por revisar con la propuesta (CU-20).

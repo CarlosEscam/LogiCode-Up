@@ -2501,8 +2501,8 @@
     }
   },
   "info" : {
-    "description" : "API REST de FraileCode, plataforma de Pensamiento Computacional de la Universidad de Pamplona. Todas las rutas de negocio usan el prefijo /api/v1. La sesión se abre con POST /auth/login y viaja en la cookie LOGICODE_SESSION; toda escritura lleva además el valor de la cookie XSRF-TOKEN en la cabecera X-XSRF-TOKEN.",
-    "title" : "FraileCode API",
+    "description" : "API REST de LogiCode, plataforma de Pensamiento Computacional de la Universidad de Pamplona. Todas las rutas de negocio usan el prefijo /api/v1. La sesión se abre con POST /auth/login y viaja en la cookie LOGICODE_SESSION; toda escritura lleva además el valor de la cookie XSRF-TOKEN en la cabecera X-XSRF-TOKEN.",
+    "title" : "LogiCode API",
     "version" : "ver GET /api/v1/system/info"
   },
   "openapi" : "3.1.0",

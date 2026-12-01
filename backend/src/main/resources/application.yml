@@ -1,4 +1,4 @@
-# Configuración de FraileCode. Todo valor sensible o dependiente del entorno se lee de variables de entorno.
+# Configuración de LogiCode. Todo valor sensible o dependiente del entorno se lee de variables de entorno.
 # Ver .env.example en la raíz del repositorio.
 spring:
   application:
@@ -89,7 +89,7 @@ logicode:
     # outbox: guarda los correos como archivos (desarrollo). brevo: envía con Brevo (requiere secretos).
     provider: ${LOGICODE_MAIL_PROVIDER:outbox}
     outbox-dir: ${LOGICODE_MAIL_OUTBOX_DIR:mail-outbox}
-    sender-name: ${BREVO_SENDER_NAME:FraileCode}
+    sender-name: ${BREVO_SENDER_NAME:LogiCode}
   ai:
     # Calificación con IA (Etapa 6): Ollama + Qwen2.5-VL 7B. Apagada, las entregas pasan a Por revisar.
     enabled: ${LOGICODE_AI_ENABLED:false}

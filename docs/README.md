@@ -1,4 +1,4 @@
-# Documentación de FraileCode
+# Documentación de LogiCode
 
 Mapa de toda la documentación del proyecto: qué documento leer según lo que se necesite. Todos los documentos están en español y se revisaron contra el código el 2 de noviembre de 2026 (commit `85dca33`, con MinIO, Brevo, el ensayo de la IA y la revisión de dependencias; base de datos en la versión 8).
 
@@ -14,7 +14,7 @@ En todos los documentos se usan tres palabras con un sentido fijo:
 
 | Documento | Para qué |
 | --- | --- |
-| [Visión general](vision-general.md) | Qué es FraileCode, qué problema resuelve, quién lo usa, cómo fluye un curso, tecnología y estado en una página, glosario |
+| [Visión general](vision-general.md) | Qué es LogiCode, qué problema resuelve, quién lo usa, cómo fluye un curso, tecnología y estado en una página, glosario |
 | [Estado del proyecto](estado.md) | Qué está implementado, qué falta y cómo se verificó cada etapa |
 | [Casos de uso](casos-de-uso.md) | Actores y casos de uso principales con su estado |
 | [Historias de usuario](historias-de-usuario.md) | Historias por épica con criterios de aceptación Dado/Cuando/Entonces |
@@ -49,7 +49,7 @@ En todos los documentos se usan tres palabras con un sentido fijo:
 
 | Documento | Para qué |
 | --- | --- |
-| [Instalación](instalacion.md) | Instalar desde cero en Windows o Linux, primer ingreso, datos demo, IA, Brevo, piloto, respaldos, problemas frecuentes y pasar FraileCode a otro PC |
+| [Instalación](instalacion.md) | Instalar desde cero en Windows o Linux, primer ingreso, datos demo, IA, Brevo, piloto, respaldos, problemas frecuentes y pasar LogiCode a otro PC |
 | [Manual técnico](manuales/manual-tecnico.md) | Operación diaria, actualización, seguridad y problemas frecuentes del equipo servidor |
 | [README del repositorio](../README.md) | Variables de entorno, comandos de inicio, desarrollo con recarga rápida, pruebas y estructura |
 | [Arquitectura](arquitectura.md) | Monolito modular, módulos y sus reglas, procesos en segundo plano, despliegue, seguridad y frontend |
@@ -59,7 +59,7 @@ En todos los documentos se usan tres palabras con un sentido fijo:
 | [Observabilidad, SLO e incidentes](observabilidad.md) | Métricas, trazas, panel de Grafana, SLO, alertas, simulacro y postmortem; [runbook](runbooks/Runbook_backend.md) para cuando suena una alerta |
 | [CI y despliegue](../ci/README.md) | CI local con las mismas puertas que GitHub Actions y despliegue con vuelta atrás automática |
 | [Prueba de carga](../pruebas-carga/README.md) | k6 sobre el endpoint crítico |
-| [Piloto](piloto.md) | Modo HTTPS para usar FraileCode desde otros equipos y celulares; acceso temporal desde fuera de la red para demostraciones (ngrok) |
+| [Piloto](piloto.md) | Modo HTTPS para usar LogiCode desde otros equipos y celulares; acceso temporal desde fuera de la red para demostraciones (ngrok) |
 | [Pruebas de aceptación de la IA](../ia-pruebas/README.md) | Arnés para medir Qwen2.5-VL en el equipo de referencia y resultados del ensayo del 1 de noviembre (con fotos reales: **Pendiente**) |
 | [Migración entre equipos](../migracion/Guia-pasar-LogiCode-a-otro-PC.md) | Llevar una instalación con sus datos a otro PC (`exportar.ps1` e `importar.ps1`) |
 | [CLAUDE.md](../CLAUDE.md) | Reglas para el asistente de desarrollo |

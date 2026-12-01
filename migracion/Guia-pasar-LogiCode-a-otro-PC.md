@@ -1,4 +1,4 @@
-# Pasar FraileCode a otro PC
+# Pasar LogiCode a otro PC
 
 Con esta guía el otro PC queda igual que la instalación actual: el mismo código (con todo el historial de git y los cambios que aún no estén en un commit), la misma base de datos (usuarios, cursos, entregas, notas) y los mismos archivos subidos.
 
@@ -11,7 +11,7 @@ Los scripts usan su propia carpeta como carpeta del proyecto, por eso **hay que 
 
 Si solo se necesita el código, sin datos, basta un bundle de git: ver [Instalación, sección 11.1](../docs/instalacion.md#111-recibir-el-código-como-bundle).
 
-En esta guía, `<carpeta del proyecto>` es la carpeta donde está FraileCode en cada PC (por ejemplo `C:\Users\<usuario>\Desktop\LogiCode2.0`).
+En esta guía, `<carpeta del proyecto>` es la carpeta donde está LogiCode en cada PC (por ejemplo `C:\Users\<usuario>\Desktop\LogiCode2.0`).
 
 ## Qué viaja en el paquete y qué no
 
@@ -42,7 +42,7 @@ En esta guía, `<carpeta del proyecto>` es la carpeta donde está FraileCode en 
    powershell -ExecutionPolicy Bypass -File .\exportar.ps1 -ConIA
    ```
 
-   El script respalda la base de datos, detiene FraileCode un momento, copia los volúmenes, comprime la carpeta y vuelve a iniciar FraileCode.
+   El script respalda la base de datos, detiene LogiCode un momento, copia los volúmenes, comprime la carpeta y vuelve a iniciar LogiCode.
 4. Al terminar queda la carpeta **`%USERPROFILE%\LogiCode-paquete`** con:
 
    ```
@@ -111,7 +111,7 @@ En esta guía, `<carpeta del proyecto>` es la carpeta donde está FraileCode en 
 | *"la ejecución de scripts está deshabilitada"* | Ejecuta el script exactamente con `powershell -ExecutionPolicy Bypass -File ...` |
 | *"Fallo: docker compose config"* | Docker Desktop no está abierto, o falta el `.env` en la carpeta |
 | *"La carpeta ...LogiCode-paquete ya existe"* (al exportar) | Mueve o borra el paquete anterior y vuelve a exportar |
-| *"El volumen ... ya existe en este PC"* (al importar) | Ese PC ya tiene datos de FraileCode. **Solo si no los necesita**, bórralos con `docker compose down -v` dentro de la carpeta del proyecto y vuelve a ejecutar `importar.ps1` |
+| *"El volumen ... ya existe en este PC"* (al importar) | Ese PC ya tiene datos de LogiCode. **Solo si no los necesita**, bórralos con `docker compose down -v` dentro de la carpeta del proyecto y vuelve a ejecutar `importar.ps1` |
 | La base de datos no arranca después de importar | Plan B con el respaldo: `docker compose down -v` y luego `powershell -ExecutionPolicy Bypass -File .\importar.ps1 -Paquete "$HOME\LogiCode-paquete" -DesdeDump` |
 | *"port is already allocated"* | Otro programa usa ese puerto: cámbialo en el `.env` y ejecuta `docker compose up -d` |
 

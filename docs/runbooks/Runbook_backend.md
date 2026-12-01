@@ -1,6 +1,6 @@
-# Runbook del backend de FraileCode
+# Runbook del backend de LogiCode
 
-Qué hacer cuando suena una alerta del backend o alguien avisa que FraileCode no carga. Está escrito para el equipo real: una sola persona de turno (Carlos o quien maneje el equipo servidor), sin equipo de soporte, con el PC donde corre Docker Compose.
+Qué hacer cuando suena una alerta del backend o alguien avisa que LogiCode no carga. Está escrito para el equipo real: una sola persona de turno (Carlos o quien maneje el equipo servidor), sin equipo de soporte, con el PC donde corre Docker Compose.
 
 Los comandos se ejecutan en la carpeta del proyecto (`LogiCode Up` en el PC). Son los mismos en PowerShell y en Linux. Cada paso se probó en el simulacro del 6 de noviembre de 2026 (copia de ensayo con datos ficticios, ver [observabilidad.md](../observabilidad.md#simulacro-la-base-no-responde)). Lo que no se ha ensayado está marcado como **no ensayado**.
 
@@ -24,7 +24,7 @@ Las alertas se ven en Prometheus (`http://localhost:9090/alerts`) y en el panel 
    ```
 
    Lo normal: todos `Up` y `(healthy)`. Fíjate cuál está `Exited`, `Restarting` o `(unhealthy)`. Usa `-a`: sin él, un servicio detenido **no aparece** en la lista (en el simulacro, `db` simplemente no salía).
-3. Avisar al docente del curso que FraileCode tiene una falla y que las entregas que no alcancen a subir se manejan con una excepción de plazo (manual del docente).
+3. Avisar al docente del curso que LogiCode tiene una falla y que las entregas que no alcancen a subir se manejan con una excepción de plazo (manual del docente).
 
 ## 1. La base no responde
 
@@ -58,7 +58,7 @@ Síntomas: los estudiantes ven "Error del servidor" después de unos 30 segundos
    ```
 
    Debe decir `{"status":"UP"}`. En el simulacro tardó 11,5 segundos desde `start db`, sin tocar el backend.
-5. Probar como usuario: abrir FraileCode, entrar con una cuenta y abrir las actividades de un curso.
+5. Probar como usuario: abrir LogiCode, entrar con una cuenta y abrir las actividades de un curso.
 6. Si la base no arranca o dice que los datos están dañados: restaurar la última copia (**no ensayado en este simulacro**; la restauración sí se ensayó en la II-03 y la II-05, ver [respaldos/README.md](../../respaldos/README.md)):
 
    ```
@@ -94,7 +94,7 @@ Síntomas: los estudiantes ven "Error del servidor" después de unos 30 segundos
 
 ## 3. Muchos errores o lentitud
 
-1. Abrir el panel de Grafana "FraileCode · API" y mirar qué subió: porcentaje de 5xx, latencia p95 o conexiones a PostgreSQL.
+1. Abrir el panel de Grafana "LogiCode · API" y mirar qué subió: porcentaje de 5xx, latencia p95 o conexiones a PostgreSQL.
 2. Buscar una solicitud lenta o fallida en Jaeger (`http://localhost:16686`, servicio `logicode`; solo si `LOGICODE_TRACING_EXPORT=true`). El `traceId` de la traza es el mismo del log, así que se puede buscar la línea exacta:
 
    ```

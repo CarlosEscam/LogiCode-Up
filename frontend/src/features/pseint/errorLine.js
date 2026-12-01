@@ -6,7 +6,7 @@ export function errorLineOf(error) {
 
 export const ERROR_KIND_LABELS = {
   SYNTAX: 'Error de sintaxis',
-  UNSUPPORTED: 'Aún no disponible en FraileCode',
+  UNSUPPORTED: 'Aún no disponible en LogiCode',
   RUNTIME: 'Error al ejecutar',
   LIMIT: 'Límite superado',
 }

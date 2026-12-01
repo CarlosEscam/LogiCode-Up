@@ -1,6 +1,6 @@
-# Manual técnico · FraileCode
+# Manual técnico · LogiCode
 
-Para quien instala, opera y mantiene FraileCode. La instalación paso a paso está en [instalacion.md](../instalacion.md) y el uso de la web por las cuentas Administrador en el [manual del administrador](manual-administrador.md). El detalle de cada tema está en los documentos enlazados; aquí está lo necesario para operar el piloto.
+Para quien instala, opera y mantiene LogiCode. La instalación paso a paso está en [instalacion.md](../instalacion.md) y el uso de la web por las cuentas Administrador en el [manual del administrador](manual-administrador.md). El detalle de cada tema está en los documentos enlazados; aquí está lo necesario para operar el piloto.
 
 ## 1. Qué es
 

@@ -288,7 +288,7 @@ export const BLOCK_LEVELS = [
   },
 ]
 
-// ¿Qué imprime? De variables a funciones, cada nivel un poco más difícil. Las respuestas se comprobaron con el intérprete de FraileCode.
+// ¿Qué imprime? De variables a funciones, cada nivel un poco más difícil. Las respuestas se comprobaron con el intérprete de LogiCode.
 export const OUTPUT_LEVELS = [
   {
     id: 'salida-1',
@@ -461,7 +461,7 @@ export const OUTPUT_LEVELS = [
 ]
 
 // Ordena el algoritmo: las líneas se muestran revueltas; la primera y la última quedan fijas. Cada nivel tiene un solo
-// orden correcto (sin pasos que se puedan intercambiar) y todos se comprobaron con el intérprete de FraileCode.
+// orden correcto (sin pasos que se puedan intercambiar) y todos se comprobaron con el intérprete de LogiCode.
 export const ORDER_LEVELS = [
   {
     id: 'orden-1',
@@ -822,7 +822,7 @@ export const DFD_LEVELS = [
 
 // Caza el error: un programa de PSeInt con un solo error. Primero se encuentra la línea y luego se elige la corrección.
 // bug es el índice de la línea con el error (desde 0) y fix el índice de la corrección correcta en fixes.
-// output es lo que muestra el programa con el error (null si no termina). Todo se comprobó con el intérprete de FraileCode.
+// output es lo que muestra el programa con el error (null si no termina). Todo se comprobó con el intérprete de LogiCode.
 export const ERROR_LEVELS = [
   {
     id: 'error-1',

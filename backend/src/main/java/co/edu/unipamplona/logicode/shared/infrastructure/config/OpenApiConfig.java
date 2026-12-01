@@ -46,9 +46,9 @@ public class OpenApiConfig {
                 : "dev";
         return new OpenAPI().servers(List.of(new Server().url("/").description("El mismo origen de la interfaz")))
                 .info(new Info()
-                        .title("FraileCode API")
+                        .title("LogiCode API")
                         .version(version)
-                        .description("API REST de FraileCode, plataforma de Pensamiento Computacional de la Universidad de Pamplona. "
+                        .description("API REST de LogiCode, plataforma de Pensamiento Computacional de la Universidad de Pamplona. "
                                 + "Todas las rutas de negocio usan el prefijo /api/v1. La sesión se abre con POST /auth/login "
                                 + "y viaja en la cookie LOGICODE_SESSION; toda escritura lleva además el valor de la cookie "
                                 + "XSRF-TOKEN en la cabecera X-XSRF-TOKEN."))

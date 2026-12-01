@@ -87,7 +87,7 @@ const FRAME_MS = 30
 const pinName = (pin) => (pin >= 14 ? `A${pin - 14}` : String(pin))
 const kindText = { compile: 'Error de compilación', unsupported: 'Aún no disponible en el emulador', runtime: 'Error al ejecutar' }
 
-// Emulador de Arduino con aspecto del editor web de Arduino y los colores de FraileCode: barra con Verificar y Ejecutar
+// Emulador de Arduino con aspecto del editor web de Arduino y los colores de LogiCode: barra con Verificar y Ejecutar
 // (como Subir), placa elegida y archivo; código con colores a la izquierda, placa virtual (Arduino Uno) a la derecha y
 // abajo la Salida de la compilación y el Monitor Serie. Compila en el navegador; nada se envía al servidor.
 export default function ArduinoEmulator() {
@@ -341,7 +341,7 @@ export default function ArduinoEmulator() {
           <span>
             Línea {position[0]}, Col {position[1]}
           </span>
-          <span>Arduino Uno · FraileCode</span>
+          <span>Arduino Uno · LogiCode</span>
         </div>
       </div>
       <details>

@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "FraileCode API · recorrido del estudiante",
+    "name": "LogiCode API · recorrido del estudiante",
     "description": "Guía 6 (T-105). Recorre el contrato docs/api/openapi.json con la cuenta ficticia de estudiante de datos-demo: información pública, token CSRF, inicio de sesión, cursos, actividades del curso y cierre de sesión, más los casos sin sesión y sin CSRF. Solo contra una instalación de prueba con datos de demostración. Uso: docs/api/postman/README.md.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

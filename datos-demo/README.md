@@ -1,6 +1,6 @@
 # Datos de demostración y prueba
 
-`cargar-datos-demo.mjs` llena una instalación de FraileCode con datos ficticios para probar y presentar. Usa la API como lo haría una persona, así que pasa por las mismas reglas y permisos que la aplicación. **Cada etapa agrega su parte a este mismo script**; al final del proyecto queda una instancia completa de presentación.
+`cargar-datos-demo.mjs` llena una instalación de LogiCode con datos ficticios para probar y presentar. Usa la API como lo haría una persona, así que pasa por las mismas reglas y permisos que la aplicación. **Cada etapa agrega su parte a este mismo script**; al final del proyecto queda una instancia completa de presentación.
 
 Todas las personas, cédulas y correos son ficticios (dominio `demo.logicode.test`, que no existe). No se guardan contraseñas reales en el repositorio.
 

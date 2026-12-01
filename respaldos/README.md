@@ -1,4 +1,4 @@
-# Respaldos de FraileCode
+# Respaldos de LogiCode
 
 Implementa RNF-09: copias diarias de PostgreSQL y de los archivos cargados, retención, acceso y prueba de restauración.
 

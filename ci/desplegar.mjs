@@ -1,4 +1,4 @@
-// Despliegue de FraileCode en el equipo servidor con verificación y vuelta atrás automática (guía 11, T-104).
+// Despliegue de LogiCode en el equipo servidor con verificación y vuelta atrás automática (guía 11, T-104).
 // Es entrega continua, no despliegue continuo: una persona decide cuándo correrlo (después de `git pull` del bundle).
 //
 // Uso, en la carpeta del proyecto en el equipo servidor:
@@ -49,7 +49,7 @@ const esperada = JSON.parse(readFileSync(resolve(ROOT, 'frontend/package.json'),
 const antes = await info()
 const imagenes = { backend: imagenActual('backend'), frontend: imagenActual('frontend') }
 if (!antes || !imagenes.backend || !imagenes.frontend) {
-  log(`FraileCode no está corriendo bien en ${URL_BASE} (o falta el backend o la interfaz). Este script actualiza una`)
+  log(`LogiCode no está corriendo bien en ${URL_BASE} (o falta el backend o la interfaz). Este script actualiza una`)
   log('instalación que ya funciona; para la primera vez usa `docker compose up -d --build --wait` (docs/instalacion.md).')
   process.exit(2)
 }

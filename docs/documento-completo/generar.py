@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el documento único de FraileCode (.docx y .pdf) a partir de los .md del repositorio.
+"""Genera el documento único de LogiCode (.docx y .pdf) a partir de los .md del repositorio.
 
 Uso: python3 docs/documento-completo/generar.py <carpeta-de-salida>
 Necesita pandoc, LibreOffice (soffice, con su módulo uno de Python), Pillow y mermaid-cli
@@ -152,7 +152,7 @@ def main():
     md.write_text('\n\n'.join(partes), encoding='utf-8')
     docx = temp / 'documento.docx'
     subprocess.run(['pandoc', str(md), '-f', 'gfm+attributes', '-o', str(docx), '--toc', '--toc-depth=2',
-                    '-M', 'title=FraileCode · Documentación completa', '-M', f'subtitle=Estado al {fecha} (commit {commit})',
+                    '-M', 'title=LogiCode · Documentación completa', '-M', f'subtitle=Estado al {fecha} (commit {commit})',
                     '-M', 'toc-title=Contenido', '-M', 'lang=es-CO', f'--resource-path={RAIZ}'], check=True)
     libreoffice(docx, destino / 'LogiCode-Documentacion-completa')
     for a in avisos: print('AVISO', a)

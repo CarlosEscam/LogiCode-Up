@@ -24,7 +24,7 @@ import javax.crypto.spec.SecretKeySpec;
 /**
  * Cliente mínimo de la API S3 (MinIO u otro compatible): crear el bucket y poner, consultar, leer y borrar objetos,
  * firmando cada solicitud con AWS Signature V4 (encabezados firmados: host, x-amz-content-sha256, x-amz-date).
- * Sin dependencias: FraileCode solo usa estas cinco operaciones (T-85).
+ * Sin dependencias: LogiCode solo usa estas cinco operaciones (T-85).
  */
 class S3ObjectClient {
 

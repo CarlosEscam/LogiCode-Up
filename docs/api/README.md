@@ -1,4 +1,4 @@
-# API REST de FraileCode
+# API REST de LogiCode
 
 Catálogo revisado contra los controladores el 1 de noviembre de 2026: 17 controladores, todos bajo `/api/v1` (`ApiPaths.V1`). El contrato completo, con cada campo, lo genera el backend con springdoc y queda guardado en [openapi.json](openapi.json) (ver [Contrato](#contrato-y-pruebas-de-contrato)).
 
@@ -97,7 +97,7 @@ GET /api/v1/system/info
 
 ```json
 {
-  "application": "FraileCode",
+  "application": "LogiCode",
   "version": "1.2.0",
   "environment": "docker",
   "serverTime": "2026-10-18T20:33:30.763-05:00",

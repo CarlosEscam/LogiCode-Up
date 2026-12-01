@@ -1,4 +1,4 @@
-# Imagen del backend FraileCode (Spring Boot). Construcción en dos etapas.
+# Imagen del backend LogiCode (Spring Boot). Construcción en dos etapas.
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /workspace
 COPY pom.xml .

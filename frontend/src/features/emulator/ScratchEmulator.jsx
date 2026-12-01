@@ -17,7 +17,7 @@ const cleanOutput = (text) =>
     .filter((line) => !isMark(line))
     .join('\n')
 
-// Emulador de Scratch organizado como el editor de Scratch, con los colores y un personaje propios de FraileCode:
+// Emulador de Scratch organizado como el editor de Scratch, con los colores y un personaje propios de LogiCode:
 // categorías, paleta de bloques, área del programa y escenario. Los bloques se arrastran al programa (o se hace clic en
 // ellos). Al pulsar ▶ el programa se traduce a PSeInt y corre en el intérprete del servidor; el escenario muestra al
 // personaje moviéndose y diciendo lo que el programa escribe, y «preguntar» pide la respuesta en la consola.
@@ -185,7 +185,7 @@ export default function ScratchEmulator() {
   )
 }
 
-// Escenario de 480 × 360 con el personaje de FraileCode (un robot con pantalla) y su globo de diálogo.
+// Escenario de 480 × 360 con el personaje de LogiCode (un robot con pantalla) y su globo de diálogo.
 function Stage({ sprite }) {
   const x = sprite.x + STAGE.width / 2
   const y = STAGE.height / 2 - sprite.y

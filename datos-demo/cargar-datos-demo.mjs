@@ -1,4 +1,4 @@
-// Carga los datos de demostración y prueba de FraileCode por la API, como lo haría una persona:
+// Carga los datos de demostración y prueba de LogiCode por la API, como lo haría una persona:
 // pasa por las mismas reglas de negocio y permisos que la aplicación. Ver datos-demo/README.md.
 //
 // Uso (con la aplicación corriendo):
@@ -710,7 +710,7 @@ async function stage8(teacher, students) {
     'Mi programa se queda pegado:\n\nMientras i <= 10 Hacer\n    Escribir i\nFinMientras\n\n¿Qué me falta?',
   )
   await reply(students.bruno, loop.id, 'Te falta aumentar i dentro del ciclo: i <- i + 1. Si no, la condición nunca cambia.')
-  await reply(teacher, loop.id, 'Exacto. En el editor de PSeInt de FraileCode verás que el programa se corta por el límite de pasos; agrega el aumento y prueba de nuevo.')
+  await reply(teacher, loop.id, 'Exacto. En el editor de PSeInt de LogiCode verás que el programa se corta por el límite de pasos; agrega el aumento y prueba de nuevo.')
 
   const dfd = await thread(students.camila, 'DFD', '¿Qué figura uso para leer datos?', 'En el diagrama no sé si leer va en rectángulo o en otra figura.')
   await reply(teacher, dfd.id, 'Leer y escribir van en el paralelogramo; el rectángulo es para asignaciones como suma <- a + b.')
@@ -958,7 +958,7 @@ function stage10(info) {
 // ---------- Programa ----------
 
 async function main() {
-  console.log(`FraileCode · datos de demostración → ${BASE}`)
+  console.log(`LogiCode · datos de demostración → ${BASE}`)
   const info = await fetch(`${API}/system/info`)
     .then((response) => response.json())
     .catch((error) => {

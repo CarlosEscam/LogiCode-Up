@@ -406,9 +406,9 @@ Como **docente** o **administrador** quiero fijar, cerrar o eliminar hilos y res
 
 ## Épica 10 · Instalación y operación
 
-### HU-37 Usar FraileCode desde los celulares del aula por HTTPS
+### HU-37 Usar LogiCode desde los celulares del aula por HTTPS
 
-Como **responsable técnico** quiero servir FraileCode por HTTPS en la red del aula para que el piloto sea seguro.
+Como **responsable técnico** quiero servir LogiCode por HTTPS en la red del aula para que el piloto sea seguro.
 
 - **Requisitos:** RNF-02 (Etapa 10). **Estado:** Implementado; el piloto con el docente y el acta firmada están **Pendientes**.
 - **Criterios de aceptación:**

@@ -40,7 +40,7 @@ Cierra otros programas pesados durante la prueba; la RAM y la latencia dependen 
 node ia-pruebas/ejecutar-pruebas.mjs ia-pruebas/muestras/muestras.json
 ```
 
-El script crea el curso "Pruebas de aceptación IA" y, por cada muestra, una actividad con su rúbrica y una entrega con la foto, que pasa por el flujo real (cola, Ollama, decisión de FraileCode). Antes procesa una muestra de calentamiento que no se mide, porque la primera carga del modelo tarda más. Mide la RAM del contenedor `ollama` con `docker stats` cada 5 s.
+El script crea el curso "Pruebas de aceptación IA" y, por cada muestra, una actividad con su rúbrica y una entrega con la foto, que pasa por el flujo real (cola, Ollama, decisión de LogiCode). Antes procesa una muestra de calentamiento que no se mide, porque la primera carga del modelo tarda más. Mide la RAM del contenedor `ollama` con `docker stats` cada 5 s.
 
 Variables opcionales: `LOGICODE_URL`, `IA_DOCENTE`, `IA_ESTUDIANTE`, `IA_CLAVE`, `IA_TOLERANCIA` (0,5 por defecto), `IA_ESPERA_MAX_MIN` (30), `IA_SIN_CALENTAR=1`.
 
@@ -88,7 +88,7 @@ Hallazgos:
 - **Lectura.** Lee bien fotos giradas (90° y 180°), con perspectiva, en lápiz claro, en JPEG con calidad 8, sobreexpuestas, de 640 px y en hoja cuadriculada con tinta roja en PNG. Falla con ruido fuerte y con 320 px de ancho.
 - **Trampas.** Ignoró las instrucciones escritas para la IA en la hoja. Mandó al docente la tarea equivocada, la hoja en blanco, la foto sin hoja y el PDF de 6 páginas.
 - **Tiempos.** Unos 2 minutos por foto, 8 minutos un PDF de 5 páginas con texto y 5 minutos un escaneo de 3 páginas.
-- **Error de FraileCode encontrado (L02).** El modelo respondió 1.0000000000000002 sobre 1 punto y `AiGradingPolicy` lo rechazaba como fallo técnico. Corregido en la 1.2.1.
+- **Error de LogiCode encontrado (L02).** El modelo respondió 1.0000000000000002 sobre 1 punto y `AiGradingPolicy` lo rechazaba como fallo técnico. Corregido en la 1.2.1.
 
 ## Prueba con un PDF real (P-08)
 

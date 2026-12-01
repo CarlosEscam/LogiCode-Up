@@ -1,4 +1,4 @@
-# FraileCode · ejecución local completa con Docker Compose.
+# LogiCode · ejecución local completa con Docker Compose.
 # Uso: copiar .env.example a .env, ajustar valores y ejecutar `docker compose up --build`.
 # Con calificación por IA: LOGICODE_AI_ENABLED=true en .env y `docker compose --profile ia up --build`
 # (ver README, sección "Calificación con IA").

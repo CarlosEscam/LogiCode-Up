@@ -1,9 +1,9 @@
-# FraileCode
+# LogiCode
 
 Plataforma web de Pensamiento Computacional para estudiantes de primer semestre · Universidad de Pamplona.
 Fecha objetivo de entrega: 10 de diciembre de 2026.
 
-> **Estado actual: Etapa 10 (piloto y entrega) preparada, pendiente de revisión y del piloto con el docente.** FraileCode tiene acceso y permisos, cursos, temas y biblioteca, actividades y entregas, calificación manual, automática (PSeInt y quizzes) y con IA (ensayo de Qwen hecho con imágenes sintéticas; pruebas de aceptación con fotos reales pendientes), juegos, foro, planilla, panel de administración y respaldos con prueba de restauración (Etapas 3 a 9). La Etapa 10 agregó el modo piloto con HTTPS para usarlo desde los equipos y celulares del aula, la página de inicio con misión y visión, la actualización de Spring Boot por vulnerabilidades y los manuales técnico, docente y estudiante. Versión 1.0.0. Detalle en [docs/estado.md](docs/estado.md).
+> **Estado actual: Etapa 10 (piloto y entrega) preparada, pendiente de revisión y del piloto con el docente.** LogiCode tiene acceso y permisos, cursos, temas y biblioteca, actividades y entregas, calificación manual, automática (PSeInt y quizzes) y con IA (ensayo de Qwen hecho con imágenes sintéticas; pruebas de aceptación con fotos reales pendientes), juegos, foro, planilla, panel de administración y respaldos con prueba de restauración (Etapas 3 a 9). La Etapa 10 agregó el modo piloto con HTTPS para usarlo desde los equipos y celulares del aula, la página de inicio con misión y visión, la actualización de Spring Boot por vulnerabilidades y los manuales técnico, docente y estudiante. Versión 1.0.0. Detalle en [docs/estado.md](docs/estado.md).
 
 ## Documentación
 
@@ -12,8 +12,8 @@ Empieza por **[docs/README.md](docs/README.md)**: el índice de toda la document
 | Documento | Contenido |
 | --- | --- |
 | [docs/README.md](docs/README.md) | Índice de la documentación por tipo de lector |
-| [docs/vision-general.md](docs/vision-general.md) | Qué es FraileCode, roles, funciones, recorrido de un curso, estado y glosario |
-| [docs/instalacion.md](docs/instalacion.md) | Instalación paso a paso en Windows o Linux y cómo pasar FraileCode a otro PC |
+| [docs/vision-general.md](docs/vision-general.md) | Qué es LogiCode, roles, funciones, recorrido de un curso, estado y glosario |
+| [docs/instalacion.md](docs/instalacion.md) | Instalación paso a paso en Windows o Linux y cómo pasar LogiCode a otro PC |
 | [docs/casos-de-uso.md](docs/casos-de-uso.md) y [docs/historias-de-usuario.md](docs/historias-de-usuario.md) | Casos de uso e historias con criterios de aceptación |
 | [LogiCode - Especificacion para Claude Code.md](LogiCode%20-%20Especificacion%20para%20Claude%20Code.md) | Requisitos, reglas de negocio, arquitectura y etapas (fuente de verdad) |
 | [docs/estado.md](docs/estado.md) | Qué está implementado, qué está pendiente |
@@ -71,7 +71,7 @@ Para desarrollar fuera de Docker (opcional):
 | `SESSION_COOKIE_SECURE` | `false` | `true` solo cuando la plataforma se sirva por HTTPS |
 | `LOGICODE_MAIL_PROVIDER` | `outbox` | `outbox` guarda los correos en `.local/mail-outbox`; `brevo` los envía (ver abajo) |
 | `BREVO_SENDER_EMAIL` | `logicode.notificaciones@gmail.com` | Remitente de los correos con Brevo (P-06); debe estar verificado en la cuenta de Brevo |
-| `BREVO_SENDER_NAME` | `FraileCode` | Nombre del remitente en Brevo |
+| `BREVO_SENDER_NAME` | `LogiCode` | Nombre del remitente en Brevo |
 | `MINIO_ROOT_USER` | `logicode` | Usuario de MinIO (solo dentro de Docker) |
 | `MINIO_ROOT_PASSWORD` | *(obligatoria)* | Contraseña de MinIO, mínimo 8 caracteres. Solo en `.env` |
 | `LOGICODE_FILE_RETENTION_MONTHS` | `6` | Meses que se conserva cada archivo cargado (mínimo 6) |
@@ -105,11 +105,11 @@ docker compose up --build
 
 Detener: `docker compose down` (conserva los datos) · Borrar también la base de datos y los archivos cargados: `docker compose down -v`.
 
-Los archivos de los materiales y las entregas se guardan en MinIO (servicio `minio`, volumen `minio-data`), que solo es accesible desde el backend; quien los ve o descarga lo sigue decidiendo FraileCode. Al pasar de una versión anterior, el backend sube solo a MinIO los archivos que había en el volumen `file-storage` y los borra de allí cuando comprueba cada uno. El servicio `backup` respalda cada día la base de datos y los archivos en el volumen `backups` y prueba que cada copia se pueda restaurar; desde la web (Administración) se ve el estado y se pide un respaldo inmediato. Cómo copiarlos fuera del equipo y cómo restaurar: [respaldos/README.md](respaldos/README.md).
+Los archivos de los materiales y las entregas se guardan en MinIO (servicio `minio`, volumen `minio-data`), que solo es accesible desde el backend; quien los ve o descarga lo sigue decidiendo LogiCode. Al pasar de una versión anterior, el backend sube solo a MinIO los archivos que había en el volumen `file-storage` y los borra de allí cuando comprueba cada uno. El servicio `backup` respalda cada día la base de datos y los archivos en el volumen `backups` y prueba que cada copia se pueda restaurar; desde la web (Administración) se ve el estado y se pide un respaldo inmediato. Cómo copiarlos fuera del equipo y cómo restaurar: [respaldos/README.md](respaldos/README.md).
 
 ### Piloto con HTTPS
 
-Para usar FraileCode desde otros equipos y celulares de la red (el piloto), se suma `docker-compose.piloto.yml`: HTTPS en el puerto 443 con un certificado local que se crea solo, cookies seguras y la documentación de la API apagada, en una base de datos aparte de la de desarrollo. Pasos, variables (`COMPOSE_PROJECT_NAME`, `COMPOSE_FILE`, `LOGICODE_PUBLIC_URL`, `LOGICODE_TLS_HOSTS`) y cómo confiar en el certificado: [docs/piloto.md](docs/piloto.md).
+Para usar LogiCode desde otros equipos y celulares de la red (el piloto), se suma `docker-compose.piloto.yml`: HTTPS en el puerto 443 con un certificado local que se crea solo, cookies seguras y la documentación de la API apagada, en una base de datos aparte de la de desarrollo. Pasos, variables (`COMPOSE_PROJECT_NAME`, `COMPOSE_FILE`, `LOGICODE_PUBLIC_URL`, `LOGICODE_TLS_HOSTS`) y cómo confiar en el certificado: [docs/piloto.md](docs/piloto.md).
 
 ### Datos de demostración
 

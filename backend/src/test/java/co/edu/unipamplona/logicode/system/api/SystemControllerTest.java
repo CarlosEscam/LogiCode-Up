@@ -32,12 +32,12 @@ class SystemControllerTest {
     @Test
     void returnsSystemInfoUnderVersionedPrefix() throws Exception {
         ZonedDateTime now = ZonedDateTime.of(2026, 10, 18, 20, 0, 0, 0, ZoneId.of("America/Bogota"));
-        when(getSystemInfo.execute()).thenReturn(new SystemInfo("FraileCode", "0.1.0", "test", now, "1"));
+        when(getSystemInfo.execute()).thenReturn(new SystemInfo("LogiCode", "0.1.0", "test", now, "1"));
 
         mockMvc.perform(get("/api/v1/system/info"))
                 .andExpect(status().isOk())
                 .andExpect(header().exists(RequestIdFilter.HEADER))
-                .andExpect(jsonPath("$.application").value("FraileCode"))
+                .andExpect(jsonPath("$.application").value("LogiCode"))
                 .andExpect(jsonPath("$.environment").value("test"))
                 .andExpect(jsonPath("$.timeZone").value("America/Bogota"))
                 .andExpect(jsonPath("$.schemaVersion").value("1"));
@@ -53,7 +53,7 @@ class SystemControllerTest {
 
     @Test
     void keepsValidIncomingRequestId() throws Exception {
-        when(getSystemInfo.execute()).thenReturn(new SystemInfo("FraileCode", "0.1.0", "test",
+        when(getSystemInfo.execute()).thenReturn(new SystemInfo("LogiCode", "0.1.0", "test",
                 ZonedDateTime.now(ZoneId.of("America/Bogota")), null));
 
         mockMvc.perform(get("/api/v1/system/info").header(RequestIdFilter.HEADER, "abc12345-trace"))

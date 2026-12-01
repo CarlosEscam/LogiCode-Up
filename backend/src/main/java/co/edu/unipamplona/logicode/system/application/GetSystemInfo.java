@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class GetSystemInfo {
 
-    public static final String APPLICATION_NAME = "FraileCode";
+    public static final String APPLICATION_NAME = "LogiCode";
 
     private final SchemaVersionPort schemaVersion;
     private final Clock clock;

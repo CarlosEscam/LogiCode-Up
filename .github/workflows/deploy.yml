@@ -1,4 +1,4 @@
-# Despliegue de FraileCode (guía 11, T-104): entrega continua con aprobación manual, no despliegue continuo.
+# Despliegue de LogiCode (guía 11, T-104): entrega continua con aprobación manual, no despliegue continuo.
 # Por decisión de Carlos (6 de noviembre de 2026) el repositorio no se sube a GitHub; hoy el mismo paso se hace a mano
 # en el equipo servidor con `node ci/desplegar.mjs` (ci/README.md). Este archivo queda listo por si algún día se sube.
 #

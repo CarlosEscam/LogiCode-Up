@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Maquetas de FraileCode</title>
+<title>Maquetas de LogiCode</title>
 <!-- Fuente de las maquetas de baja fidelidad. Cada .frame se guarda como docs/maquetas/<id>.png con capturar.mjs.
      Los números naranjas se explican en docs/maquetas.md. Datos ficticios, los mismos de datos-demo. -->
 <style>
@@ -84,7 +84,7 @@
     <div class="row" style="align-items:flex-start">
       <div style="flex:1">
         <div class="eyebrow">Plataforma de Pensamiento Computacional · Universidad de Pamplona</div>
-        <h1>FraileCode <i class="n">1</i></h1>
+        <h1>LogiCode <i class="n">1</i></h1>
         <div class="linea" style="width:80%"></div><div class="linea" style="width:60%"></div>
         <div class="row" style="margin-top:10px"><span class="btn pri">Registrarme como estudiante</span><span class="btn">Solicitar cuenta de docente</span><i class="n">2</i></div>
       </div>
@@ -528,7 +528,7 @@ FinMientras</div></div>
   for (const h of document.querySelectorAll('header[data-nav]')) {
     const items = h.dataset.nav.split('|').map((t) => `<span class="${t.startsWith('*') ? 'on' : ''}">${t.replace('*', '')}</span>`).join('')
     const acc = h.dataset.who ? `<span class="who"><b>${h.dataset.who.split(' · ')[0]}</b> · ${h.dataset.who.split(' · ')[1]}</span><span class="btn">Cerrar sesión</span>` : '<span class="btn">Iniciar sesión</span>'
-    h.innerHTML = `<span class="logo">FraileCode_</span><nav class="nav">${items}</nav><span class="acc">${acc}</span>`
+    h.innerHTML = `<span class="logo">LogiCode_</span><nav class="nav">${items}</nav><span class="acc">${acc}</span>`
   }
 </script>
 </body>

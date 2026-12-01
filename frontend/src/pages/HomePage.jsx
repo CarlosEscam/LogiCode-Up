@@ -16,7 +16,7 @@ export default function HomePage() {
       <section className="page-head hero" aria-labelledby="inicio-titulo">
         <div className="hero__text">
           <p className="eyebrow">Plataforma de Pensamiento Computacional · Universidad de Pamplona</p>
-          <h1 id="inicio-titulo">FraileCode</h1>
+          <h1 id="inicio-titulo">LogiCode</h1>
           <p className="hero__lead">
             Contenidos, práctica, entregas, notas y foro del curso de primer semestre en un solo lugar, desde el
             computador o el celular.
@@ -31,7 +31,7 @@ export default function HomePage() {
           ) : (
             <section aria-labelledby="acceso-titulo">
               <h2 id="acceso-titulo" className="visually-hidden">
-                Entrar a FraileCode
+                Entrar a LogiCode
               </h2>
               <div className="hero__cta">
                 <Link to="/ingresar" className="button">

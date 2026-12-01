@@ -1,4 +1,4 @@
-﻿# FraileCode · crea un paquete para pasar el proyecto a otro PC: codigo (con historial git), base de datos y archivos subidos.
+﻿# LogiCode · crea un paquete para pasar el proyecto a otro PC: codigo (con historial git), base de datos y archivos subidos.
 # Uso, desde la carpeta del proyecto y con Docker Desktop abierto:
 #   powershell -ExecutionPolicy Bypass -File .\exportar.ps1
 # El .env y la carpeta secrets\ NO entran al paquete: se copian a mano (tienen contrasenas y datos personales).
@@ -32,7 +32,7 @@ Revisar "pg_dump"
 docker compose cp "${pgServicio}:/tmp/logicode.dump" (Join-Path $Destino "base-de-datos.dump"); Revisar "copiar el respaldo"
 docker compose exec -T $pgServicio rm -f /tmp/logicode.dump
 
-Paso "Deteniendo FraileCode para copiar los volumenes sin cambios a medias"
+Paso "Deteniendo LogiCode para copiar los volumenes sin cambios a medias"
 docker compose --profile ia stop; Revisar "docker compose stop"
 
 Paso "Copiando los volumenes de Docker (base de datos, archivos subidos...)"
@@ -57,7 +57,7 @@ tar.exe -a -c -f (Join-Path $Destino "$carpeta.zip") `
 Revisar "comprimir el proyecto"
 Copy-Item (Join-Path $proyecto "importar.ps1") $Destino -ErrorAction SilentlyContinue
 
-Paso "Volviendo a iniciar FraileCode en este PC"
+Paso "Volviendo a iniciar LogiCode en este PC"
 docker compose up -d
 
 Paso "Listo. Paquete en $Destino"
