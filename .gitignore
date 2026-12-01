@@ -1,0 +1,52 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+secrets/
+# Correos guardados en desarrollo (contienen enlaces de un solo uso)
+.local/
+
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# IDE y sistema
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Herramientas locales de Claude Code (instaladas en cada equipo, ver skills-lock.json)
+.claude/skills/
+.claude/settings.local.json
+*.graphify-bak
+graphify-out/
+
+# Archivos cargados al ejecutar el backend fuera de Docker
+backend/file-storage/
+
+# Pruebas de aceptación de IA: fotos, muestras y resultados locales
+ia-pruebas/muestras/*.jpg
+ia-pruebas/muestras/*.jpeg
+ia-pruebas/muestras/*.png
+ia-pruebas/muestras/*.pdf
+ia-pruebas/muestras/*/
+ia-pruebas/muestras/muestras.json
+ia-pruebas/resultados/
+
+# Certificados del piloto (llaves privadas)
+certificados/
+
+# Resultados de la CI local (ci/ci-local.mjs)
+ci/resultados/
+
+# Configuración local de Codex (no se sube)
+.codex/
+AGENTS.md
