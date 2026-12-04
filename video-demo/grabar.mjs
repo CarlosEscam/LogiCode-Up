@@ -42,7 +42,8 @@ const INIT = () => {
 }
 
 fs.mkdirSync(OUT, { recursive: true })
-const browser = await chromium.launch()
+// channel 'chromium' = Chromium completo sin ventana: muestra la vista previa de PDF (el modo headless básico la deja en blanco).
+const browser = await chromium.launch({ channel: 'chromium' })
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, bypassCSP: true, recordVideo: { dir: OUT, size: { width: W, height: H } }, locale: 'es-CO', timezoneId: 'America/Bogota' })
 await ctx.addInitScript(INIT)
 const p = await ctx.newPage()
@@ -95,6 +96,7 @@ async function login(cedula) {
 }
 const logout = () => click(p.getByRole('button', { name: 'Cerrar sesión' }), 1200).catch(() => {})
 const curso = () => click(p.getByRole('link', { name: /Pensamiento Computacional · Grupo A/ }), 2000)
+let urlAna = null
 const actividad = async (re) => { await tab('Actividades'); await click(p.getByRole('link', { name: re }), 2000) }
 
 // ---------- Portada ----------
@@ -109,7 +111,7 @@ await uncard()
 // ---------- Vista pública ----------
 await escena('pub-home', async () => { await moveTo(700, 400); await sleep(1500); await scroll(650, 2500); await sleep(1500); await scroll(650, 2500) })
 await escena('pub-registro', async () => { await go('/', 300); await click(p.getByRole('link', { name: 'Registrarme como estudiante' }).first(), 1500); await moveTo(640, 420) })
-await escena('pub-biblioteca', async () => { await nav('Biblioteca'); await sleep(1500); await click(p.getByRole('link', { name: 'Ver' }), 2500); await scroll(500, 1500) })
+await escena('pub-biblioteca', async () => { await nav('Biblioteca'); await sleep(1500); await click(p.getByRole('link', { name: 'Ver' }), 2500); await moveTo(1240, 300); await p.keyboard.press('End').catch(() => {}); await sleep(3000) })
 await escena('pub-juegos', async () => { await nav('Juegos'); await scroll(450, 2000); await sleep(1500); await scroll(-450, 1000) })
 await escena('pub-bloques', async () => {
   await click(p.getByRole('link', { name: 'Jugar' }), 2000)
@@ -132,13 +134,14 @@ await escena('est-foto', async () => {
   await p.locator('input[type=file]').first().scrollIntoViewIfNeeded(); await sleep(600)
   await p.locator('input[type=file]').first().setInputFiles(FOTO); await sleep(1200)
   await click(p.getByRole('button', { name: 'Enviar entrega' }), 3000)
+  urlAna = await p.getByRole('link', { name: /Intento 2/ }).first().getAttribute('href')
 })
 await escena('est-foto-ia', async () => { await scroll(-300, 1000); await sleep(1500); await scroll(500, 1500) })
 await escena('est-pseint', async () => {
-  await go('/cursos', 500); await curso(); await actividad(/Taller 4: suma de 1 a n/)
+  await click(p.getByRole('link', { name: 'Volver a las actividades del curso' }), 1500); await click(p.getByRole('link', { name: /Taller 4: suma de 1 a n/ }), 1800)
   await scroll(450, 1200)
   const codigo = 'Algoritmo Suma\nDefinir n, i, s Como Entero\nLeer n\ns <- 0\nPara i <- 1 Hasta n Hacer\ns <- s + i\nFinPara\nEscribir s\nFinAlgoritmo'
-  await type(p.locator('main textarea').first(), codigo, 28)
+  await type(p.locator('main textarea').first(), codigo, 12)
   await type(p.locator('main textarea').nth(1), '5', 120)
   await click(p.getByRole('button', { name: 'Ejecutar', exact: true }), 2500)
 })
@@ -174,10 +177,9 @@ await escena('doc-rubrica', async () => { await scroll(-2600, 1200); await click
 await escena('doc-control', async () => { await go('/cursos', 400); await curso(); await tab('Control'); await sleep(1500); await scroll(400, 1500) })
 
 // La foto de Ana: si la IA aún no termina, se espera aquí y ese tramo se recorta en el montaje.
-await go('/cursos', 400); await curso(); await actividad(/Taller 3: mayor de dos números/).catch(() => {})
-await scroll(900, 1500)
-await click(p.locator('tr', { hasText: 'Ana Sofía Torres' }).getByRole('link', { name: 'Ver entrega' }), 2000).catch((e) => marcas.fallas.push({ id: 'abrir-ana', error: e.message }))
-const urlAna = p.url()
+if (urlAna) await go(urlAna, 1500)
+else { await go('/cursos', 400); await curso(); await actividad(/Taller 3: mayor de dos números/).catch(() => {}); await scroll(900, 1500)
+  await click(p.locator('tr', { hasText: 'Ana Sofía Torres' }).getByRole('link', { name: 'Ver entrega' }), 2000).catch((e) => marcas.fallas.push({ id: 'abrir-ana', error: e.message })) }
 const inicioEspera = ahora()
 for (let i = 0; i < Number(process.env.ESPERA_IA_MIN ?? 30) * 4; i++) { // por defecto hasta 30 minutos
   const texto = await p.locator('main').innerText().catch(() => '')
@@ -193,9 +195,9 @@ await escena(auto ? 'doc-ia-auto' : 'doc-ia-docente', async () => {
   await scroll(450, 2500); await sleep(1500); await scroll(450, 2500)
 })
 await escena('doc-ia-borrosa', async () => {
-  await go('/cursos', 400); await curso(); await actividad(/Taller 3: mayor de dos números/); await scroll(900, 1200)
-  await click(p.locator('tr', { hasText: 'David Suárez Mora' }).getByRole('link', { name: 'Ver entrega' }), 2000)
-  await scroll(500, 2000); await sleep(1000); await scroll(500, 2000)
+  await click(p.getByRole('link', { name: /Taller 3: mayor de dos números/ }), 1500); await scroll(900, 1000)
+  await click(p.locator('tr', { hasText: 'David Suárez Mora' }).getByRole('link', { name: 'Ver entrega' }), 1800)
+  await scroll(500, 1500); await sleep(800); await scroll(500, 1500)
 })
 await escena('doc-revisar', async () => { await go('/cursos', 400); await curso(); await tab('Por revisar'); await sleep(1500); await moveTo(240, 420) })
 await escena('doc-planilla', async () => { await tab('Planilla'); await sleep(1500); await scroll(350, 1500) })
@@ -207,8 +209,7 @@ await logout()
 await card('Vista de administración', ['Diana Rojas Castro · administradora (cuenta de demostración)'])
 await escena('adm-card')
 await uncard()
-await login('1000000103')
-await escena('adm-panel', async () => { await sleep(1500); await scroll(500, 2000); await sleep(1500); await scroll(500, 2000); await scroll(-1000, 800) })
+await escena('adm-panel', async () => { await login('1000000103'); await scroll(500, 2000); await sleep(1500); await scroll(500, 2000); await scroll(-1000, 800) })
 await escena('adm-usuarios', async () => {
   await click(p.locator('main').getByRole('link', { name: 'Usuarios y docentes' }), 2000)
   await go('/admin/usuarios?rol=TEACHER&estado=PENDING_APPROVAL', 1500)
