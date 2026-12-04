@@ -1,15 +1,22 @@
 # Copia de demostración para grabar el video, aparte de la instalación real. Siempre con -p logicode-video (ver LEEME.md).
 # Usa las imágenes ya construidas de la instalación real y el Ollama que ya corre en ella (no carga un segundo modelo).
+# El backend no entra a la red de la instalación real (tendría el alias "backend" y el frontend real lo usaría):
+# llega a Ollama por ia-puente, el único servicio de la copia en esa red.
 services:
   backend:
     build: !reset null
     image: ${LOGICODE_BACKEND_IMAGE:-logicode-backend}
-    networks: [default, datos, ia]
     environment:
-      LOGICODE_AI_OLLAMA_URL: http://${OLLAMA_CONTAINER:-logicode-ollama-1}:11434
+      LOGICODE_AI_OLLAMA_URL: http://ia-puente:8080
   frontend:
     build: !reset null
     image: ${LOGICODE_FRONTEND_IMAGE:-logicode-frontend}
+  ia-puente:
+    image: ${LOGICODE_FRONTEND_IMAGE:-logicode-frontend}
+    restart: unless-stopped
+    volumes:
+      - ./video-demo/ia-puente.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [default, ia]
 
 networks:
   ia:
