@@ -43,7 +43,8 @@ const INIT = () => {
 
 fs.mkdirSync(OUT, { recursive: true })
 // channel 'chromium' = Chromium completo sin ventana: muestra la vista previa de PDF (el modo headless básico la deja en blanco).
-const browser = await chromium.launch({ channel: 'chromium' })
+// NAVEGADOR=msedge usa el Edge de Windows (sirve donde el Chromium de Playwright no arranca).
+const browser = await chromium.launch({ channel: process.env.NAVEGADOR || 'chromium' })
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, bypassCSP: true, recordVideo: { dir: OUT, size: { width: W, height: H } }, locale: 'es-CO', timezoneId: 'America/Bogota' })
 await ctx.addInitScript(INIT)
 const p = await ctx.newPage()
