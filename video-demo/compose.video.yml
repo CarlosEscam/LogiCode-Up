@@ -1,0 +1,17 @@
+# Copia de demostración para grabar el video, aparte de la instalación real. Siempre con -p logicode-video (ver LEEME.md).
+# Usa las imágenes ya construidas de la instalación real y el Ollama que ya corre en ella (no carga un segundo modelo).
+services:
+  backend:
+    build: !reset null
+    image: ${LOGICODE_BACKEND_IMAGE:-logicode-backend}
+    networks: [default, datos, ia]
+    environment:
+      LOGICODE_AI_OLLAMA_URL: http://${OLLAMA_CONTAINER:-logicode-ollama-1}:11434
+  frontend:
+    build: !reset null
+    image: ${LOGICODE_FRONTEND_IMAGE:-logicode-frontend}
+
+networks:
+  ia:
+    external: true
+    name: ${OLLAMA_NETWORK:-logicode_default}
