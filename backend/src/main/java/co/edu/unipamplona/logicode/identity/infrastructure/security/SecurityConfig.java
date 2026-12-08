@@ -16,6 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy;
 
 /**
  * Seguridad HTTP: sesión en servidor (Spring Session JDBC, D-01) con cookie HttpOnly, protección CSRF con cookie
@@ -38,8 +39,10 @@ class SecurityConfig {
                 .addFilterAfter(new ActiveAccountFilter(getCurrentActor), SecurityContextHolderFilter.class)
                 .addFilterAfter(new AbuseLimitFilter(clock, trustedDevices), ActiveAccountFilter.class)
                 .csrf(csrf -> csrf.spa())
-                // La vista previa de PDF se muestra en un iframe de la propia aplicación.
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+                // La vista previa de PDF se muestra en un iframe de la propia aplicación. CORP: ningún otro sitio puede
+                // incrustar las respuestas de la API (archivos, imágenes) en sus páginas.
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin())
+                        .crossOriginResourcePolicy(corp -> corp.policy(CrossOriginResourcePolicy.SAME_ORIGIN)))
                 .securityContext(context -> context.securityContextRepository(contextRepository))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)

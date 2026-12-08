@@ -205,6 +205,10 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    environment:
+      # Nombres con que se entra, separados por comas (p. ej. el dominio público y el de ngrok). localhost y 127.0.0.1
+      # siempre valen. Vacío: se acepta cualquier nombre. Ver frontend/nginx/https.sh.
+      LOGICODE_HOSTS: ${LOGICODE_HOSTS:-}
     ports:
       - "${FRONTEND_PORT:-3000}:8080"
 

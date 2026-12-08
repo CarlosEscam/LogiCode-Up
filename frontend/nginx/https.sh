@@ -3,8 +3,18 @@
 # Con LOGICODE_HTTPS=true usa certificados/logicode.crt y .key; si no existen, crea una autoridad local
 # (logicode-ca.crt, la que se instala en los equipos para no ver la advertencia) y un certificado firmado por
 # ella para localhost y los nombres o IP de LOGICODE_TLS_HOSTS. Sin la variable, deja el modo HTTP.
+# Nombres permitidos (cabecera Host): localhost, 127.0.0.1, LOGICODE_TLS_HOSTS y LOGICODE_HOSTS (p. ej. el dominio
+# público y el de ngrok). En modo HTTP sin LOGICODE_HOSTS se acepta cualquiera, como antes (hosts.conf).
 set -eu
-[ "${LOGICODE_HTTPS:-false}" = "true" ] || exit 0
+https=${LOGICODE_HTTPS:-false}
+[ "$https" = "true" ] || [ -n "${LOGICODE_HOSTS:-}" ] || exit 0
+
+# Solo letras, números, puntos y guiones: así una variable mal escrita no rompe ni inyecta configuración.
+hosts=$(echo "localhost,127.0.0.1,${LOGICODE_TLS_HOSTS:-},${LOGICODE_HOSTS:-}" | tr ', ' '\n\n' \
+  | awk 'NF && /^[A-Za-z0-9.-]+$/ && !seen[tolower($0)]++ { print "    " tolower($0) " 1;" }')
+printf 'map $host $logicode_host_ok {\n    hostnames;\n    default 0;\n%s\n}\n' "$hosts" > /etc/nginx/conf.d/00-hosts.conf
+echo "https.sh: nombres permitidos: $(echo "$hosts" | awk '{ printf "%s ", $1 }')"
+[ "$https" = "true" ] || exit 0
 
 dir=/etc/nginx/certificados
 if [ ! -s "$dir/logicode.crt" ] || [ ! -s "$dir/logicode.key" ]; then
@@ -32,6 +42,8 @@ server {
     server_name _;
     server_tokens off;
     location = /nginx-salud { access_log off; return 200 "ok\n"; }
+    # $host ya pasó por la lista de nombres permitidos (00-hosts.conf).
+    if ($logicode_host_ok = 0) { return 444; }
     location / { return 301 https://$host$request_uri; }
 }
 

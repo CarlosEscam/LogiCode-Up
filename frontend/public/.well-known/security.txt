@@ -1,0 +1,5 @@
+# Reporte de vulnerabilidades de LogiCode (RFC 9116). Escribe en español o inglés.
+Contact: mailto:logicode.notificaciones@gmail.com
+Expires: 2027-12-08T05:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://frailecode.com/.well-known/security.txt
