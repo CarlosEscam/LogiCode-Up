@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    // Sin mapas de código en producción: publicarían el código fuente original (revisión de seguridad 2026-12-03).
+    build: { sourcemap: false },
     server: {
       port: 5173,
       proxy: {

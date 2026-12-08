@@ -11,6 +11,11 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/logicode}
     username: ${DB_USERNAME:logicode}
     password: ${DB_PASSWORD:}
+    # Revisión de seguridad 2026-12-03 (prueba de carga): con el valor por defecto (10 conexiones y 30 s de espera)
+    # una ráfaga de todo el salón dejaba solicitudes colgadas 30 s. Espera máxima en ms. PostgreSQL admite 100 conexiones.
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 5000
   jpa:
     open-in-view: false
     hibernate:
@@ -52,7 +57,9 @@ server:
         name: LOGICODE_SESSION
         http-only: true
         same-site: lax
-        secure: ${SESSION_COOKIE_SECURE:false}
+        # Sin valor, la cookie sale con Secure cuando la solicitud llegó por HTTPS (Nginx pasa X-Forwarded-Proto, también
+        # el https de Cloudflare o ngrok). SESSION_COOKIE_SECURE=true la fuerza siempre.
+        secure: ${SESSION_COOKIE_SECURE:}
   error:
     include-stacktrace: never
     include-message: never

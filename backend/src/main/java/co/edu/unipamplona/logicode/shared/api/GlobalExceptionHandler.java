@@ -1,12 +1,16 @@
 package co.edu.unipamplona.logicode.shared.api;
 
 import java.net.URI;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
 import co.edu.unipamplona.logicode.shared.application.ApplicationException;
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.NestedExceptionUtils;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -63,6 +67,25 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    /** Parámetros mal formados en la dirección (p. ej. "&=" sin nombre): Tomcat los rechaza al leerlos. */
+    @ExceptionHandler(InvalidParameterException.class)
+    public ProblemDetail handleInvalidParameter(InvalidParameterException ex) {
+        return badRequest("La dirección tiene parámetros mal formados.");
+    }
+
+    /**
+     * PostgreSQL no acepta el carácter nulo (%00) ni bytes fuera de UTF-8 en un texto (SQLSTATE 22021): es entrada
+     * inválida del cliente, no un fallo del servidor. Cualquier otra violación sigue siendo un error inesperado.
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
+        if (NestedExceptionUtils.getMostSpecificCause(ex) instanceof SQLException sql
+                && "22021".equals(sql.getSQLState())) {
+            return badRequest("El texto tiene caracteres no permitidos.");
+        }
+        return handleUnexpected(ex);
+    }
+
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(
             MaxUploadSizeExceededException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
@@ -100,6 +123,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "Ocurrió un error inesperado. Intenta de nuevo más tarde.");
         problem.setTitle("Error interno");
         problem.setType(URI.create("about:blank"));
+        return problem;
+    }
+
+    private static ProblemDetail badRequest(String detail) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
+        problem.setTitle("Solicitud inválida");
         return problem;
     }
 

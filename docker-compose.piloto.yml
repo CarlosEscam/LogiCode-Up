@@ -16,7 +16,8 @@ services:
   frontend:
     environment:
       LOGICODE_HTTPS: "true"
-      # Nombres o IP del equipo servidor que van en el certificado, separados por comas.
+      # Nombres o IP del equipo servidor que van en el certificado, separados por comas. Con localhost, son los únicos
+      # nombres con que se puede entrar (más LOGICODE_HOSTS).
       LOGICODE_TLS_HOSTS: ${LOGICODE_TLS_HOSTS:-}
     volumes:
       # Certificado y autoridad local; nginx/https.sh los crea la primera vez. Fuera de Git.
