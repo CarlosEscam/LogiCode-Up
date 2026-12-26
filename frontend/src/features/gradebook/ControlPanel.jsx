@@ -110,8 +110,8 @@ function ProgressBar({ stats, students }) {
   )
 }
 
-// Botón "Calificar todo con IA": manda a la IA cada entrega del curso que espera al docente. La IA publica sola
-// con 80 % de confianza o más; el resto vuelve a Por revisar.
+// Botón "Calificar todo con IA": manda a la IA cada entrega del curso que espera al docente. En calibración (lo normal)
+// todas sus propuestas vuelven a Por revisar; si el docente la cerró, publica sola las de 80 % de confianza o más.
 export function GradeAllWithAi({ courseId, onQueued }) {
   const run = useSubmit(async () => {
     const result = await apiPost(`/courses/${courseId}/ai-grading`)
@@ -126,7 +126,7 @@ export function GradeAllWithAi({ courseId, onQueued }) {
         className="button"
         disabled={run.pending}
         onClick={() =>
-          window.confirm('¿Mandar a la IA todas las entregas que esperan revisión? Publicará sola las que califique con 80 % de confianza o más.') &&
+          window.confirm('¿Mandar a la IA todas las entregas que esperan revisión? Sus notas vuelven a Por revisar para que las confirmes, salvo que hayas dejado que la IA publique sola.') &&
           run.submit()
         }
       >

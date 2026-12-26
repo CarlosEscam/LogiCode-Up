@@ -33,6 +33,8 @@ class OllamaGradingAdapterTest {
     final AtomicReference<String> lastRequest = new AtomicReference<>();
     final List<String> requests = new CopyOnWriteArrayList<>();
     volatile String readResponse = null;
+    /** Respuesta para la primera lectura nada más; las siguientes usan {@link #readResponse}. */
+    final AtomicReference<String> firstReadResponse = new AtomicReference<>();
     volatile int status = 200;
     volatile String response = "";
     volatile long delayMs = 0;
@@ -51,7 +53,9 @@ class OllamaGradingAdapterTest {
             }
             // El paso de lectura (sin rúbrica en el esquema) puede tener su propia respuesta.
             boolean reading = !sent.contains("\"criterios\"");
-            byte[] body = (reading && readResponse != null ? readResponse : response).getBytes(StandardCharsets.UTF_8);
+            String first = reading ? firstReadResponse.getAndSet(null) : null;
+            byte[] body = (first != null ? first : reading && readResponse != null ? readResponse : response)
+                    .getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "application/json");
             exchange.sendResponseHeaders(status, body.length);
             exchange.getResponseBody().write(body);
@@ -196,6 +200,45 @@ class OllamaGradingAdapterTest {
         assertThat(adapter(Duration.ofSeconds(5)).evaluate(request()).legible()).isFalse();
         assertThat(JSON.readTree(requests.get(0)).path("options").path("num_predict").intValue())
                 .isEqualTo(OllamaGradingAdapter.MAX_READ_TOKENS);
+    }
+
+    @Test
+    void aSidewaysPhotoIsTurnedBeforeReadingAndTheOtherWayIfTheReadingRunsAway() throws Exception {
+        // Fotos reales R719, R720 y R729: de lado el modelo no leyó o inventó lo que no estaba escrito, y de cabeza
+        // se repitió hasta cortarse en dos de las tres.
+        readResponse = chat("{\"legible\":true,\"transcripcion\":\"Leer a\"}");
+        response = chat("""
+                {"criterios":[{"criterio":"Lectura","puntos":6,"comentario":"Bien"},
+                {"criterio":"Cálculo","puntos":4,"comentario":"Bien"}],"retroalimentacion":"Bien.","confianza":90}""");
+        // Escrito de arriba abajo: la hoja girada una vuelta a la derecha.
+        GradingProvider.Request request = withPhoto(ImagePreparerTest.jpeg(
+                ImagePreparer.transform(ImagePreparerTest.notebookPhoto(), 4000, 1)));
+        OllamaGradingAdapter adapter = new OllamaGradingAdapter(AiGradingConfig.restClient(Duration.ofSeconds(5)),
+                "http://127.0.0.1:" + server.getAddress().getPort(), "qwen2.5vl:7b", "5m", 8192,
+                new ImagePreparer(1280));
+        assertThat(adapter.evaluate(request).legible()).isTrue();
+        assertThat(requests).hasSize(2);
+        BufferedImage read = image(JSON.readTree(requests.get(0)).path("messages").get(1), 0);
+        assertThat(read.getHeight()).isEqualTo(1280);
+        assertThat(ImagePreparerTest.upright(read)).isTrue();
+
+        requests.clear();
+        firstReadResponse.set(chat("{\"legible\":true,\"transcripcion\":\"Fin Fin Fin"));
+        assertThat(adapter.evaluate(request).legible()).isTrue();
+        assertThat(requests).hasSize(3);
+        assertThat(ImagePreparerTest.upright(image(JSON.readTree(requests.get(1)).path("messages").get(1), 0)))
+                .isFalse();
+    }
+
+    private static BufferedImage image(JsonNode user, int index) throws IOException {
+        return ImageIO.read(new java.io.ByteArrayInputStream(
+                java.util.Base64.getDecoder().decode(user.path("images").get(index).asString())));
+    }
+
+    private static GradingProvider.Request withPhoto(byte[] photo) {
+        GradingProvider.Request base = request();
+        return new GradingProvider.Request(base.studentName(), base.activityTitle(), base.statement(),
+                base.expectedAnswer(), base.criteria(), null, List.of(), List.of(new GradingProvider.Image("Foto", photo)));
     }
 
     private OllamaGradingAdapter adapter(Duration timeout) {

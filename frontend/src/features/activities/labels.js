@@ -60,7 +60,7 @@ export const REVIEW_REASON_HELP = {
   CODE_ERROR:
     'El programa tiene un error de sintaxis o usa algo que el intérprete de LogiCode aún no ejecuta, así que no se corrieron los casos de prueba. Revísalo y pon la nota.',
   CALIBRATION:
-    'El curso está en calibración: la IA propuso una nota con confianza de 80 % o más, pero no la publica sola hasta que compares suficientes propuestas con tu nota. Confírmala si estás de acuerdo o pon la tuya.',
+    'El curso está en calibración: la IA propuso una nota con confianza de 80 % o más, pero tú confirmas cada nota antes de que el estudiante la vea. Confírmala si estás de acuerdo o pon la tuya.',
 }
 
 export const AI_OUTCOME_LABELS = {
