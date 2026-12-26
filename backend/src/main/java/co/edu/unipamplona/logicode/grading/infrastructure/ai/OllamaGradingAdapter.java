@@ -1,5 +1,6 @@
 package co.edu.unipamplona.logicode.grading.infrastructure.ai;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -8,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 import co.edu.unipamplona.logicode.grading.application.GradingProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
@@ -24,8 +27,11 @@ import tools.jackson.databind.json.JsonMapper;
  * Si la entrega trae imágenes, se hace en dos pasos (T-107): primero el modelo solo lee las imágenes, sin ver el
  * enunciado, la respuesta esperada ni la rúbrica; después califica esa transcripción, sin imágenes. Así no puede
  * "leer" en una foto ilegible la respuesta modelo (pruebas sintéticas S09, S10 y L26). Sin imágenes, un solo paso.
+ * Antes de leer, una foto con el escrito de lado se endereza; si el modelo no logra leerla así, se gira al otro lado.
  */
 class OllamaGradingAdapter implements GradingProvider {
+
+    private static final Logger log = LoggerFactory.getLogger(OllamaGradingAdapter.class);
 
     static final String SYSTEM_PROMPT = """
             Eres un asistente que califica entregas de estudiantes de un curso de lógica de programación (PSeInt, \
@@ -111,12 +117,27 @@ class OllamaGradingAdapter implements GradingProvider {
         if (request.images().isEmpty()) {
             return parse(post(chatBody(request)), request.criteria().size());
         }
+        List<ImagePreparer.Photo> photos = request.images().stream().map(image -> images.load(image.content()))
+                .toList();
+        boolean turned = photos.stream().anyMatch(ImagePreparer.Photo::turned);
+        if (turned) {
+            log.info("Foto con el escrito de lado: se giró antes de leerla");
+        }
         JsonNode reading;
         try {
-            reading = answer(post(readBody(request)));
+            reading = read(request, photos, false);
         } catch (ModelOutputFailure e) {
             // En las pruebas con fotos ilegibles (S09, S10) el modelo se repitió hasta cortarse: es no poder leer.
-            return new Result("[No se pudo leer: " + e.getMessage() + "]", false, List.of(), null, 0);
+            // Con una foto girada al revés pasa igual (2 de 3 fotos reales de cabeza): se prueba el otro sentido.
+            if (!turned) {
+                return cannotRead(e);
+            }
+            log.info("No se pudo leer la foto girada; se prueba girada al otro lado");
+            try {
+                reading = read(request, photos, true);
+            } catch (ModelOutputFailure again) {
+                return cannotRead(again);
+            }
         }
         JsonNode legible = reading.path("legible");
         if (!legible.isBoolean()) {
@@ -128,6 +149,23 @@ class OllamaGradingAdapter implements GradingProvider {
         }
         return scored(answer(post(gradeBody(request, transcription))), true, transcription,
                 request.criteria().size());
+    }
+
+    /** Paso 1 con las fotos en JPEG y base64; con {@code flip}, las que se giraron van media vuelta más. */
+    private JsonNode read(Request request, List<ImagePreparer.Photo> photos, boolean flip) {
+        List<String> encoded = photos.stream()
+                .map(p -> flip && p.turned() ? halfTurn(p.image()) : p.image())
+                .map(image -> Base64.getEncoder().encodeToString(ImagePreparer.toJpeg(image)))
+                .toList();
+        return answer(post(readBody(request, encoded)));
+    }
+
+    private static BufferedImage halfTurn(BufferedImage image) {
+        return ImagePreparer.transform(image, ImagePreparer.longestSide(image), 2);
+    }
+
+    private static Result cannotRead(ModelOutputFailure failure) {
+        return new Result("[No se pudo leer: " + failure.getMessage() + "]", false, List.of(), null, 0);
     }
 
     private String post(Map<String, Object> chat) {
@@ -154,19 +192,19 @@ class OllamaGradingAdapter implements GradingProvider {
 
     /** Un solo paso, para entregas sin imágenes. */
     Map<String, Object> chatBody(Request request) {
-        return chat(SYSTEM_PROMPT, userMessage(request, null), request.images(), schema(request.criteria().size()),
+        return chat(SYSTEM_PROMPT, userMessage(request, null), List.of(), schema(request.criteria().size()),
                 MAX_ANSWER_TOKENS);
     }
 
-    /** Paso 1: solo las imágenes, sin enunciado, respuesta esperada ni rúbrica. */
-    Map<String, Object> readBody(Request request) {
-        int n = request.images().size();
+    /** Paso 1: solo las imágenes ({@code photos}, en base64), sin enunciado, respuesta esperada ni rúbrica. */
+    Map<String, Object> readBody(Request request, List<String> photos) {
+        int n = photos.size();
         String content = "Transcribe la entrega del estudiante. Son " + n + (n == 1 ? " imagen" : " imágenes")
                 + ", en orden.";
         Map<String, Object> properties = new LinkedHashMap<>();
         properties.put("legible", Map.of("type", "boolean"));
         properties.put("transcripcion", Map.of("type", "string"));
-        return chat(READ_PROMPT, content, request.images(), Map.of("type", "object", "properties", properties,
+        return chat(READ_PROMPT, content, photos, Map.of("type", "object", "properties", properties,
                 "required", List.of("legible", "transcripcion")), MAX_READ_TOKENS);
     }
 
@@ -182,14 +220,13 @@ class OllamaGradingAdapter implements GradingProvider {
                 MAX_ANSWER_TOKENS);
     }
 
-    private Map<String, Object> chat(String system, String content, List<Image> attached, Map<String, Object> format,
+    private Map<String, Object> chat(String system, String content, List<String> photos, Map<String, Object> format,
             int maxTokens) {
         Map<String, Object> user = new LinkedHashMap<>();
         user.put("role", "user");
         user.put("content", content);
-        if (!attached.isEmpty()) {
-            user.put("images", attached.stream()
-                    .map(image -> Base64.getEncoder().encodeToString(images.prepare(image.content()))).toList());
+        if (!photos.isEmpty()) {
+            user.put("images", photos);
         }
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", model);

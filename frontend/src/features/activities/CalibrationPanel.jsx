@@ -4,8 +4,8 @@ import { FormStatus } from '../../shared/ui/forms.jsx'
 import { useSubmit } from '../../shared/ui/useSubmit.js'
 import { formatDateTime } from './labels.js'
 
-// Calibración de la IA del curso (T-90), opcional: mientras está abierta, la IA propone y el docente confirma; LogiCode
-// muestra cuánto coinciden para decidir cuándo dejar que la IA publique sola con la regla del 80 %.
+// Calibración de la IA del curso. Todo curso empieza en calibración: la IA propone y el docente confirma; LogiCode
+// muestra cuánto coinciden para decidir si dejar que la IA publique sola con la regla del 80 %.
 export default function CalibrationPanel({ courseId }) {
   const status = useQuery(`/courses/${courseId}/ai-calibration`)
   const action = (name) => async () => {
@@ -23,15 +23,15 @@ export default function CalibrationPanel({ courseId }) {
       <h2 id="calibracion-titulo">Calibración de la IA</h2>
       {c.calibrating ? (
         <p>
-          <span className="badge badge--warning">En calibración</span> La IA propone y tú confirmas cada nota. Cuando
-          tenga suficientes comparaciones contigo, puedes dejar que publique sola las notas con confianza de 80 % o más.
+          <span className="badge badge--warning">En calibración</span> La IA propone y tú confirmas cada nota antes de
+          que el estudiante la vea. Con suficientes comparaciones contigo, puedes dejar que publique sola las notas con
+          confianza de 80 % o más, pero en fotos reales de cuadernos todavía se equivoca a menudo.
         </p>
       ) : (
         <p>
           <span className="badge badge--ok">La IA publica sola</span>{' '}
-          {c.closedAt ? `Desde ${formatDateTime(c.closedAt)}, la IA publica` : 'La IA publica'} las notas legibles con
-          confianza de 80 % o más; las demás llegan a Por revisar. Si quieres comparar sus notas con las tuyas antes de
-          confiar, enciende la calibración.
+          Desde {formatDateTime(c.closedAt)}, la IA publica las notas legibles con confianza de 80 % o más; las demás
+          llegan a Por revisar. Si quieres volver a confirmar cada nota, vuelve a calibrar.
         </p>
       )}
       <dl className="facts">
@@ -65,7 +65,7 @@ export default function CalibrationPanel({ courseId }) {
       )}
       {c.canChange && !c.calibrating && (
         <button type="button" className="button button--secondary" disabled={reopen.pending} onClick={() => reopen.submit()}>
-          {c.closedAt ? 'Volver a calibrar' : 'Calibrar la IA'}
+          Volver a calibrar
         </button>
       )}
       <FormStatus error={close.error ?? reopen.error} />
