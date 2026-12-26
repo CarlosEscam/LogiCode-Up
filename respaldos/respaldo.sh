@@ -83,9 +83,15 @@ servicio() {
       # La solicitud se borra al terminar, para que el panel la muestre "en curso" mientras tanto.
       crear || log "Falló el respaldo solicitado desde el panel"
       rm -f "$DIR/solicitudes/"*
-    elif [ "$hour" -ge "$HOUR" ] && [ "$(cat "$DIR/ultimo-diario" 2>/dev/null)" != "$today" ]; then
-      echo "$today" > "$DIR/ultimo-diario"
-      crear || log "Falló el respaldo diario"
+    # Espera a que la base acepte conexiones: al encender el equipo, Docker arranca este servicio junto con la base.
+    elif [ "$hour" -ge "$HOUR" ] && [ "$(cat "$DIR/ultimo-diario" 2>/dev/null)" != "$today" ] && pg_isready -q; then
+      # El día solo se marca hecho si la copia salió; si no, se reintenta en 10 minutos.
+      if crear; then
+        echo "$today" > "$DIR/ultimo-diario"
+      else
+        log "Falló el respaldo diario; se reintenta en 10 minutos"
+        sleep 600
+      fi
     fi
     sleep 20
   done
