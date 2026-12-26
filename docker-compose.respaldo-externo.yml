@@ -5,8 +5,11 @@
 # Una sola vez, antes de arrancarlo:
 #   1. secrets/clave_respaldos.txt: la clave del cifrado, una línea de 12 caracteres o más, sin tildes ni ñ, guardada
 #      con el Bloc de notas. Guárdala también fuera del equipo: sin ella las copias de Drive no se pueden leer.
-#   2. secrets/rclone/rclone.conf: la autorización de Google Drive. Con rclone de Windows (winget install Rclone.Rclone):
-#        rclone config create drive drive scope=drive.file --config secrets\rclone\rclone.conf
+#   2. secrets/rclone/rclone.conf: la autorización de Google Drive. Usa un cliente OAuth propio ("App de escritorio",
+#      proyecto de Google Cloud con la API de Drive y la app "En producción"; en "Prueba" la autorización vence a los 7
+#      días): el cliente compartido de rclone suele estar bloqueado por límite. Con rclone de Windows
+#      (winget install Rclone.Rclone):
+#        rclone config create drive drive scope=drive.file client_id=<id> client_secret=<secreto> --config secrets\rclone\rclone.conf
 #      Abre el navegador para aceptar. Con drive.file, LogiCode solo ve en Drive lo que él mismo sube.
 #
 # Ver las copias de Drive:   docker compose run --rm respaldo-externo listar
