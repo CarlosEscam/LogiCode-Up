@@ -1,0 +1,40 @@
+# LogiCode · copia de los respaldos fuera del equipo, en Google Drive y cifrada (respaldos/externo.sh).
+# Cada hora sube las copias nuevas del servicio backup que pasaron la prueba de restauración y deja en Drive las 14 más
+# recientes (RESPALDO_EXTERNO_CONSERVAR en .env). Se suma al archivo principal agregándolo a COMPOSE_FILE en .env.
+#
+# Una sola vez, antes de arrancarlo:
+#   1. secrets/clave_respaldos.txt: la clave del cifrado, una línea de 12 caracteres o más, sin tildes ni ñ, guardada
+#      con el Bloc de notas. Guárdala también fuera del equipo: sin ella las copias de Drive no se pueden leer.
+#   2. secrets/rclone/rclone.conf: la autorización de Google Drive. Con rclone de Windows (winget install Rclone.Rclone):
+#        rclone config create drive drive scope=drive.file --config secrets\rclone\rclone.conf
+#      Abre el navegador para aceptar. Con drive.file, LogiCode solo ve en Drive lo que él mismo sube.
+#
+# Ver las copias de Drive:   docker compose run --rm respaldo-externo listar
+# Recuperar una:             docker compose run --rm respaldo-externo traer <copia>   (y luego `backup restaurar <copia>`)
+services:
+  respaldo-externo:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    image: rclone/rclone:1.76.1
+    restart: unless-stopped
+    entrypoint: ["sh", "/opt/logicode/externo.sh"]
+    command: ["servicio"]
+    environment:
+      RCLONE_CONFIG: /config/rclone/rclone.conf
+      # Lo que sale de Drive por la retención se borra del todo, sin pasar por la papelera (que también ocupa espacio).
+      RCLONE_DRIVE_USE_TRASH: "false"
+      RESPALDO_EXTERNO_CONSERVAR: ${RESPALDO_EXTERNO_CONSERVAR:-14}
+    secrets:
+      - clave_respaldos
+    volumes:
+      - ./respaldos/externo.sh:/opt/logicode/externo.sh:ro
+      - backups:/respaldos
+      # rclone renueva aquí la autorización de Google; por eso es la carpeta y no solo el archivo.
+      - ./secrets/rclone:/config/rclone
+
+secrets:
+  clave_respaldos:
+    file: ./secrets/clave_respaldos.txt
